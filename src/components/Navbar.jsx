@@ -42,7 +42,9 @@ export function Navbar() {
       ? '/mbbs#contact-section'
       : pathname === '/neet-pg'
         ? '/neet-pg#contact-section'
-        : '/#contact-section';
+        : pathname === '/md-ms-admission'
+          ? '/md-ms-admission#contact-section'
+          : '/#contact-section';
 
   return (
     <header>
@@ -93,6 +95,13 @@ export function Navbar() {
               onClick={closeMenu}
             >
               NEET PG
+            </NavLink>
+            <NavLink
+              to="/md-ms-admission"
+              className={({ isActive }) => (isActive ? 'active' : undefined)}
+              onClick={closeMenu}
+            >
+              MD/MS Admission
             </NavLink>
             <NavLink
               to="/about"

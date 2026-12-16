@@ -48,7 +48,7 @@ export function EnquiryPopupModal() {
   const hasAutoOpenedRef = useRef(false);
 
   const [programType, setProgramType] = useState(() =>
-    pathname === '/neet-pg' ? 'NEET PG' : 'MBBS'
+    pathname === '/neet-pg' || pathname === '/md-ms-admission' ? 'NEET PG' : 'MBBS'
   );
   const [values, setValues] = useState(initialValues);
   const [interacted, setInteracted] = useState({});

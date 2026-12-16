@@ -90,6 +90,9 @@ export function Footer() {
                 <Link to="/neet-pg">&#8250; NEET PG Admission</Link>
               </li>
               <li>
+                <Link to="/md-ms-admission">&#8250; MD/MS Admission</Link>
+              </li>
+              <li>
                 <Link to="/about">&#8250; About Us</Link>
               </li>
               <li>

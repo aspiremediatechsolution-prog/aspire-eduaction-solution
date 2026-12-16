@@ -218,6 +218,9 @@
 
   /* ---- About Grid ---- */
   .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .intro-grid { grid-template-columns: 1fr; gap: 36px; }
+  .degree-compare-grid,
+  .degree-compare-grid--two { grid-template-columns: 1fr; gap: 24px; }
   .programs-grid { grid-template-columns: 1fr; gap: 20px; }
   .featured-mbbs-grid,
   .featured-pg-grid { grid-template-columns: 1fr; gap: 16px; }
@@ -372,6 +375,17 @@
   /* ---- Touch-friendly minimum sizes ---- */
   .btn, .btn-v2, a.btn-gold { min-height: 44px; }
   .faq-question { min-height: 48px; }
+
+  /* ---- MD / MS Admission Page ---- */
+  .pg-hero-section { padding: 120px 0 60px; min-height: auto; }
+  .spec-grid-v2 { grid-template-columns: 1fr; }
+  .fees-matrix-card { padding: 24px 18px; }
+  .mock-test-card-v2 { padding: 24px 20px; }
+  .branch-filters-wrapper { gap: 8px; }
+  .branch-filter-btn { padding: 8px 16px; font-size: 0.82rem; }
+  .timeline-step-v2 { gap: 16px; padding: 18px; }
+  .step-num-circle { width: 40px; height: 40px; font-size: 1.1rem; }
+  .warning-deposit-alert { padding: 16px; gap: 12px; }
 }
 
 /* ============================================
@@ -523,6 +537,16 @@
   .faq-question { padding: 14px 16px; font-size: 0.88rem; gap: 10px; }
   .faq-icon { width: 28px; height: 28px; font-size: 1rem; border-radius: 50%; }
   .faq-answer-inner { padding: 0 16px 14px; font-size: 0.85rem; line-height: 1.65; }
+
+  /* MD / MS Admission */
+  .pg-quick-links { gap: 8px; }
+  .pg-quick-btn { padding: 6px 14px; font-size: 0.78rem; width: 100%; justify-content: center; }
+  .spec-header-v2 { padding: 16px 18px; }
+  .spec-body-v2 { padding: 18px; }
+  .fees-table th, .fees-table td { padding: 12px 14px; font-size: 0.82rem; }
+  .key-stats-panel { padding: 24px 18px; }
+  .key-stat-row { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .key-stat-value { text-align: left; }
 
   /* About page */
   .about-text h2, .about-page-text h2 { font-size: 1.7rem; }

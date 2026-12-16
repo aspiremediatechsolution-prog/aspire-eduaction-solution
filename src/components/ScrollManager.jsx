@@ -6,6 +6,7 @@ const routeTitles = {
   '/': 'Career Tripod | Your Trusted MBBS Admission Partner',
   '/mbbs': 'MBBS Admission in India | Career Tripod',
   '/neet-pg': 'NEET PG (MD/MS/DNB) Admission & Counselling | Career Tripod',
+  '/md-ms-admission': 'NEET PG 2026 — MD & MS Admission Guide | Career Tripod',
   '/about': 'About Us | Career Tripod',
 };
 

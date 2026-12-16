@@ -268,10 +268,83 @@
     grid-template-columns: 1fr !important;
   }
 
-  .welcome-dialog-header { padding: 20px 18px 18px; }
-  .welcome-dialog-brand h1 { font-size: 1.2rem; }
-  .welcome-dialog-body { padding: 18px; }
-  .welcome-program-btn { font-size: 0.78rem; padding: 8px 10px; }
+  /* Keep popup enquiry form compact (2 columns) so all fields + submit fit on mobile screens without scrolling */
+  .welcome-enquiry-dialog {
+    width: calc(100% - 16px);
+    max-height: calc(100dvh - 16px);
+    border-radius: 20px;
+  }
+  .welcome-dialog-shell {
+    max-height: calc(100dvh - 16px);
+  }
+  .welcome-dialog-header {
+    padding: 12px 16px;
+    gap: 10px;
+    flex-shrink: 0;
+  }
+  .welcome-dialog-badge {
+    font-size: 0.65rem;
+    padding: 3px 9px;
+    margin-bottom: 5px;
+  }
+  .welcome-dialog-brand h1 {
+    font-size: 1.05rem;
+    line-height: 1.2;
+    margin-bottom: 3px;
+  }
+  .welcome-dialog-brand p {
+    font-size: 0.74rem;
+    line-height: 1.32;
+  }
+  .welcome-dialog-close {
+    width: 34px;
+    height: 34px;
+    font-size: 1.25rem;
+  }
+  .welcome-dialog-body {
+    padding: 12px 14px 14px;
+  }
+  .welcome-program-switch {
+    gap: 6px;
+    padding: 4px;
+    margin-bottom: 10px;
+  }
+  .welcome-program-btn {
+    font-size: 0.78rem;
+    min-height: 38px;
+    padding: 7px 10px;
+  }
+  .welcome-enquiry-dialog .contact-form-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 8px 10px;
+  }
+  .welcome-enquiry-dialog .contact-form-group {
+    min-width: 0;
+    margin-bottom: 8px;
+  }
+  .welcome-enquiry-dialog .contact-form-label {
+    font-size: 0.74rem;
+    margin-bottom: 3px;
+  }
+  .welcome-enquiry-dialog .contact-form-control {
+    min-width: 0;
+    padding: 8px 10px;
+    min-height: 40px;
+    font-size: 1rem;
+    border-radius: 8px;
+  }
+  .welcome-enquiry-dialog .form-error {
+    font-size: 0.68rem;
+    margin-top: 2px;
+  }
+  .welcome-enquiry-dialog .welcome-dialog-actions {
+    margin-top: 4px;
+  }
+  .welcome-enquiry-dialog .contact-submit-btn {
+    min-height: 44px;
+    padding: 10px 14px;
+    font-size: 0.88rem;
+  }
 
   /* Contact form card - target the wrapper div */
   .contact-form-card,
@@ -400,7 +473,6 @@
   .featured-tabs { width: 100%; flex-direction: column; padding: 6px; }
   .featured-tab-btn { width: 100%; }
   .featured-group-header { align-items: flex-start; }
-  .welcome-enquiry-dialog { width: calc(100% - 20px); max-height: calc(100dvh - 20px); border-radius: 20px; }
   .footer-gmb-badge { width: 100%; }
   .d-state-pill,
   .d-card-tags { display: none; }

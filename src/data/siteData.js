@@ -297,6 +297,6 @@ export const indianStates = [
   'West Bengal',
 ];
 
-export const presenceCities = ['Patna', 'Delhi', 'Lucknow', 'Pune', 'Ahmedabad', 'Kolkata'];
+export const presenceCities = ['Delhi', 'Lucknow', 'Pune', 'Ahmedabad', 'Kolkata'];
 
 export const gmbProfileUrl = 'https://share.google/PbV5cd9b74AXwdLl2';

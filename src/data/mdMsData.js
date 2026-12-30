@@ -408,7 +408,7 @@ export const mdMsStrategySteps = [
     step: 1,
     title: 'NEET PG Results Day — Instant Rank & Score Audit',
     description:
-      'The moment NBEMS announces NEET PG scores, connect with Career Tripod immediately. We analyze your All India Rank, category rank, domicile eligibility, and opening/closing trends to generate an instant feasibility report across 50+ colleges.',
+      'The moment NBEMS announces NEET PG scores, connect with Aspire Education Solution immediately. We analyze your All India Rank, category rank, domicile eligibility, and opening/closing trends to generate an instant feasibility report across 50+ colleges.',
   },
   {
     step: 2,
@@ -463,12 +463,12 @@ export const mdMsFaqs = [
   {
     question: 'What is the difference between MCC AIQ counselling and State DME counselling?',
     answer:
-      'MCC (Medical Counselling Committee) conducts centralized online counselling for 50% All India Quota (AIQ) in government medical colleges and 100% seats in Deemed Universities. Respective State DME authorities conduct counselling for 50% State Quota government seats and 100% private medical college management quota seats within that state. Career Tripod guides you concurrently through both systems.',
+      'MCC (Medical Counselling Committee) conducts centralized online counselling for 50% All India Quota (AIQ) in government medical colleges and 100% seats in Deemed Universities. Respective State DME authorities conduct counselling for 50% State Quota government seats and 100% private medical college management quota seats within that state. Aspire Education Solution guides you concurrently through both systems.',
   },
   {
     question: 'What are the top states in India for private MD/MS admissions?',
     answer:
-      'The most popular destination states for private PG medical seats are Karnataka (Bangalore/Mangalore) for world-class infrastructure and high patient load, Maharashtra (Mumbai/Pune) for premier medical institutions, Tamil Nadu (Chennai), Uttar Pradesh, West Bengal (Kolkata), and Bihar. Career Tripod provides direct admission assistance across all these states.',
+      'The most popular destination states for private PG medical seats are Karnataka (Bangalore/Mangalore) for world-class infrastructure and high patient load, Maharashtra (Mumbai/Pune) for premier medical institutions, Tamil Nadu (Chennai), Uttar Pradesh, West Bengal (Kolkata), and Bihar. Aspire Education Solution provides direct admission assistance across all these states.',
   },
   {
     question: 'What documents are required for NEET PG MD/MS counselling and admission?',
@@ -478,10 +478,10 @@ export const mdMsFaqs = [
   {
     question: 'What is the service bond condition in MD/MS medical colleges?',
     answer:
-      'Service bond terms and penalty clauses vary between government and private institutions across different states. Some states mandate 1 to 2 years of compulsory rural or government service post-MD/MS, while private medical colleges and deemed universities generally have zero or minimal bond obligations. Career Tripod reviews the complete bond terms before choice locking.',
+      'Service bond terms and penalty clauses vary between government and private institutions across different states. Some states mandate 1 to 2 years of compulsory rural or government service post-MD/MS, while private medical colleges and deemed universities generally have zero or minimal bond obligations. Aspire Education Solution reviews the complete bond terms before choice locking.',
   },
   {
-    question: 'How does Career Tripod help doctors during NEET PG counselling?',
+    question: 'How does Aspire Education Solution help doctors during NEET PG counselling?',
     answer:
       'We provide end-to-end guidance including rank feasibility analysis, 1-on-1 specialisation roadmap counselling, state vs central choice-filling strategy, management quota verification, document audit, on-campus reporting assistance, and college coordination.',
   },

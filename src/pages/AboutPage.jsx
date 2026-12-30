@@ -1,12 +1,16 @@
+import { Link } from 'react-router-dom';
+import { AnimatedCounter } from '../components/AnimatedCounter';
+import { AspireIcon } from '../components/AspireIcon';
 import { CtaSection } from '../components/CtaSection';
-import { PageHero } from '../components/PageHero';
+import {
+  HeroFloatingMedical3D,
+  Scroll3DParallaxBand,
+} from '../components/FloatingMedical3D';
 import { SEO } from '../components/SEO';
 import {
   aboutValues,
   aboutWhyTrustUs,
-  gmbProfileUrl,
   heroStats,
-  presenceCities,
 } from '../data/siteData';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -22,165 +26,171 @@ export function AboutPage() {
   return (
     <>
       <SEO
-        title="About Us | Career Tripod"
-        description="About Career Tripod - Your Trusted MBBS & NEET PG Admission Partner with 10+ years of experience guiding medical aspirants across India."
-        canonical="https://careertripod.in/about"
+        title="About Us | Aspire Education Solution"
+        description="About Aspire Education Solution - Your Trusted MBBS & NEET PG Admission Partner with 10+ years of experience guiding medical aspirants across India."
+        canonical="https://aspireeducationsolution.in/about"
       />
 
-      {/* ========== ABOUT HERO ========== */}
-      <PageHero
-        variant="about"
-        breadcrumbLabel="About Us"
-        badgeText="Since 2013 · A Decade of Trust"
-        titleStart="Empowering Medical Aspirants"
-        titleHighlight="With Trusted Guidance"
-        description="Over the past decade, we have helped thousands of students navigate the complex MBBS & NEET PG admission process with confidence, clarity, and complete transparency."
-        primaryAction={{
-          to: '/#contact-section',
-          label: 'Get Free Counselling',
-          icon: (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-            </svg>
-          ),
-        }}
-        secondaryAction={{
-          to: '/#services-section',
-          label: 'Our Services',
-          icon: (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 16 16 12 12 8" />
-              <line x1="8" y1="12" x2="16" y2="12" />
-            </svg>
-          ),
-        }}
-        quickLinks={aboutQuickLinks}
-        stats={heroStats}
-        visual={
-          <div className="hero-showcase-card hero-showcase-card--about">
-            <div className="hero-showcase-media">
-              <img
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700"
-                alt="Career Tripod medical education counselling team"
-                loading="eager"
-              />
-              <div className="hero-showcase-media-badge">
-                <span className="hero-showcase-media-dot" aria-hidden="true" />
-                <span>Est. 2013 · 10+ Years Legacy</span>
-              </div>
-            </div>
+      {/* ========== ABOUT HERITAGE STORYBOARD HERO ========== */}
+      <section className="about-hero-heritage" id="home">
+        <div className="about-hero-heritage-bg" aria-hidden="true" />
+        <div className="container about-hero-heritage-container">
+          <div className="about-heritage-grid">
+            <div className="about-heritage-left">
+              <nav className="inner-hero-breadcrumb" aria-label="Breadcrumb">
+                <ol>
+                  <li>
+                    <Link to="/">Home</Link>
+                  </li>
+                  <li aria-hidden="true" className="inner-hero-breadcrumb-sep">
+                    /
+                  </li>
+                  <li aria-current="page">About Us</li>
+                </ol>
+              </nav>
 
-            <div className="hero-showcase-rating-bar">
-              <div>
-                <div className="hero-showcase-stars" aria-label="4.9 out of 5 rating">
-                  <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-                  <strong>4.9 / 5 Verified Reviews</strong>
+              <div className="inner-hero-badge">
+                <img
+                  src="/images/aspire-logo.png"
+                  alt=""
+                  className="inner-hero-badge-logo"
+                  aria-hidden="true"
+                />
+                <span>Established 2013 &middot; Medical Admission Advisory</span>
+              </div>
+
+              <h1 className="about-heritage-title">
+                Turning NEET Scores Into{' '}
+                <span className="about-heritage-highlight">Confident Medical Careers</span>
+              </h1>
+
+              <p className="about-heritage-desc">
+                For more than ten years, families have relied on our plain-spoken counselling,
+                accurate fee audits, and round-by-round seat strategy across India&apos;s medical
+                colleges.
+              </p>
+
+              <div className="inner-hero-actions">
+                <Link to="/#contact-section" className="btn btn-gold">
+                  Get Free Counselling &rarr;
+                </Link>
+                <Link to="/#services-section" className="btn-v2 btn-v2-outline">
+                  Our Services
+                </Link>
+              </div>
+
+              <div className="inner-hero-quicklinks" aria-label="On this page">
+                <span className="inner-hero-quicklinks-label">Explore:</span>
+                <div className="inner-hero-quicklinks-list">
+                  {aboutQuickLinks.map((item) => (
+                    <Link key={item.to} to={item.to} className="inner-hero-quicklink">
+                      {item.label}
+                    </Link>
+                  ))}
                 </div>
-                <span className="hero-showcase-rating-sub">
-                  50+ Senior Medical Education Counsellors
-                </span>
               </div>
-              <a
-                href={gmbProfileUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hero-showcase-gmb-btn"
-              >
-                Google Profile &#8599;
-              </a>
             </div>
 
-            <div className="hero-showcase-presence">
-              <span className="hero-showcase-meta-label">Pan-India Counselling Presence</span>
-              <div className="hero-showcase-cities">
-                {presenceCities.map((city) => (
-                  <span key={city} className="hero-showcase-city-pill">
-                    {city}
+            <div className="about-heritage-right-wrap">
+              <HeroFloatingMedical3D variant="about" />
+              <div className="about-heritage-white-card">
+              <div className="about-heritage-photo">
+                <img
+                  src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700"
+                  alt="Aspire Education Solution medical education counselling team"
+                  loading="eager"
+                />
+                <div className="about-heritage-legacy-tag">
+                  <span>Est. 2013</span>
+                  <strong>10+ Years Legacy</strong>
+                </div>
+              </div>
+
+              <div className="about-heritage-trust-strip">
+                <div>
+                  <div className="about-heritage-stars" aria-label="4.9 out of 5 rating">
+                    <span aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+                    <strong>4.9 / 5 Student Rating</strong>
+                  </div>
+                  <span className="about-heritage-sub">
+                    50+ Dedicated MBBS &amp; NEET PG Advisors
                   </span>
-                ))}
+                </div>
+              </div>
               </div>
             </div>
           </div>
-        }
-      />
+
+          <div className="about-heritage-stats">
+            {heroStats.map((stat) => (
+              <div key={stat.label} className="about-heritage-stat">
+                <span className="about-heritage-stat-num">
+                  <AnimatedCounter target={stat.target} suffix={stat.suffix} />
+                </span>
+                <span className="about-heritage-stat-label">{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ========== SCROLL-ANIMATED 3D HIGHLIGHTS ========== */}
+      <Scroll3DParallaxBand variant="about" />
 
       {/* ========== OUR STORY ========== */}
       <section className="section" id="story-section">
         <div className="container">
           <div className="about-page-grid">
-            <div className="about-page-img reveal-left">
+            <div className="about-page-img about-image-3d reveal-left">
               <img
-                src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=700"
-                alt="Our Team"
+                src="/images/medical-kit-3d.jpg"
+                alt="3D illustration of MBBS and NEET PG study kit with graduation cap, stethoscope, DNA helix, and microscope"
+                loading="lazy"
               />
             </div>
             <div className="about-page-text reveal-right">
-              <span className="section-badge">Our Story</span>
+              <span className="section-badge">Who We Are</span>
               <h2>
-                India&apos;s Trusted <span className="gradient-text">MBBS Admission</span>{' '}
-                Consultancy
+                Clarity First in <span className="gradient-text">Medical Seat</span> Advisory
               </h2>
               <p>
-                Career Tripod was founded with a singular vision: to make quality medical education
-                accessible to every deserving student. Over the past decade, we have helped
-                thousands of students navigate the complex MBBS admission process with confidence and
-                clarity.
+                Aspire Education Solution began with a straightforward promise: replace rumours
+                and guesswork in medical admissions with structured research, verified fee sheets,
+                and honest expectations for every family.
               </p>
               <p>
-                Our team comprises experienced medical education counsellors, former admission
-                officers, and career advisors who bring unmatched expertise to every interaction. We
-                maintain partnerships with 200+ top private medical colleges across India, ensuring
-                our students have access to the best opportunities.
+                Our counsellors track MCC All India rounds, deemed university fee revisions, state
+                domicile rules, and bond conditions closely&mdash;so students never miss a smarter
+                seat option within their budget.
               </p>
               <p>
-                We believe that every student deserves honest guidance, transparent processes, and
-                dedicated support throughout their MBBS admission journey.
+                From your very first shortlist call through physical document verification and
+                campus reporting, one dedicated advisor stays with you at every milestone.
               </p>
               <div className="about-features stagger" style={{ marginTop: '28px' }}>
                 <div className="about-feature reveal">
                   <div className="icon" aria-hidden="true">
                     &#10004;
                   </div>
-                  <span>Honest &amp; Transparent</span>
+                  <span>Verified Fee Clarity</span>
                 </div>
                 <div className="about-feature reveal">
                   <div className="icon" aria-hidden="true">
                     &#10004;
                   </div>
-                  <span>200+ College Partners</span>
+                  <span>200+ Partner Campuses</span>
                 </div>
                 <div className="about-feature reveal">
                   <div className="icon" aria-hidden="true">
                     &#10004;
                   </div>
-                  <span>Expert Counsellors</span>
+                  <span>Dedicated Advisors</span>
                 </div>
                 <div className="about-feature reveal">
                   <div className="icon" aria-hidden="true">
                     &#10004;
                   </div>
-                  <span>24&times;7 Support</span>
+                  <span>Round-by-Round Care</span>
                 </div>
               </div>
             </div>
@@ -192,17 +202,19 @@ export function AboutPage() {
       <section className="section section-alt" id="values-section">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-badge">What Drives Us</span>
+            <span className="section-badge">Our Compass</span>
             <h2>
-              Our <span className="gradient-text">Mission &amp; Vision</span>
+              Principles That <span className="gradient-text">Shape Our Work</span>
             </h2>
-            <p>Built on values that put students first</p>
+            <p>Long-term student outcomes always come before quick promises</p>
           </div>
           <div className="about-values stagger">
             {aboutValues.map((val) => (
               <div key={val.title} className="value-card reveal">
                 <div className="value-icon" aria-hidden="true">
-                  <span>{val.icon}</span>
+                  <span>
+                    <AspireIcon name={val.icon} size={24} />
+                  </span>
                 </div>
                 <h3>{val.title}</h3>
                 <p>{val.description}</p>
@@ -216,17 +228,19 @@ export function AboutPage() {
       <section className="section" id="trust-section">
         <div className="container">
           <div className="section-header reveal">
-            <span className="section-badge">Why Trust Us</span>
+            <span className="section-badge">Why Families Choose Us</span>
             <h2>
-              Why Students <span className="gradient-text">Trust Career Tripod</span>
+              Why Aspirants <span className="gradient-text">Rely on Aspire</span>
             </h2>
-            <p>We are committed to making your medical education dreams come true</p>
+            <p>Practical advice built on real counselling data, not sales scripts</p>
           </div>
           <div className="why-grid stagger">
             {aboutWhyTrustUs.map((item) => (
               <div key={item.title} className="why-card reveal">
                 <div className="why-icon" aria-hidden="true">
-                  <span>{item.icon}</span>
+                  <span>
+                    <AspireIcon name={item.icon} size={24} />
+                  </span>
                 </div>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>

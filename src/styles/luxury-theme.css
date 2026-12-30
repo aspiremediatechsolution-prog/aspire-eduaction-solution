@@ -1,0 +1,573 @@
+/* ==========================================================================
+   ASPIRE EDUCATION SOLUTION — LUXURY EDITORIAL DESIGN SYSTEM
+   Calm, high-contrast architectural layout with whisper-quiet depth,
+   bespoke vector iconography, serif italic emphasis & logo-faithful colors.
+   ========================================================================== */
+
+:root {
+  --lux-ink: #071D49;
+  --lux-royal: #08439C;
+  --lux-royal-deep: #051B47;
+  --lux-cyan: #0088B8;
+  --lux-leaf: #5C9122;
+  --lux-leaf-ink: #3F6C12;
+  --lux-porcelain: #F8FAFC;
+  --lux-ice: #F2F6FC;
+  --lux-border: rgba(7, 29, 73, 0.085);
+  --lux-border-strong: rgba(8, 67, 156, 0.24);
+  --lux-shadow-xs: 0 1px 2px rgba(7, 29, 73, 0.04);
+  --lux-shadow-sm: 0 2px 6px rgba(7, 29, 73, 0.04), 0 10px 24px -6px rgba(7, 29, 73, 0.07);
+  --lux-shadow-md: 0 4px 12px rgba(7, 29, 73, 0.05), 0 20px 44px -10px rgba(7, 29, 73, 0.11);
+  --lux-shadow-lg: 0 12px 28px rgba(5, 27, 71, 0.12), 0 32px 64px -16px rgba(5, 27, 71, 0.18);
+  --lux-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-height: 76px;
+}
+
+/* --- 1. Restore Crisp Native Cursor & Remove Noisy Particles --- */
+body {
+  cursor: auto !important;
+  color: var(--lux-ink);
+  background: #ffffff;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+a,
+button,
+[role="button"],
+summary,
+label[for],
+select,
+input[type="submit"],
+input[type="button"],
+input[type="checkbox"],
+input[type="radio"],
+.btn,
+.nav-toggle,
+.faq-question,
+.carousel-pause-btn {
+  cursor: pointer !important;
+}
+
+.hero-particles,
+.deemed-section-particles,
+.d-glow,
+.hero-v2-glow-ring {
+  display: none !important;
+}
+
+/* --- 2. Editorial Typography & Serif Flourish --- */
+h1, h2, h3, h4 {
+  color: var(--lux-ink);
+  letter-spacing: -0.028em;
+}
+
+.luxury-serif-accent {
+  font-family: 'Instrument Serif', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  font-size: 1.08em;
+  background: linear-gradient(120deg, #08439C 0%, #0088B8 55%, #4A7D16 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section {
+  padding: clamp(4.5rem, 6.5vw, 6.25rem) 0;
+}
+
+.section-alt {
+  background: var(--lux-porcelain);
+  border-top: 1px solid rgba(7, 29, 73, 0.05);
+  border-bottom: 1px solid rgba(7, 29, 73, 0.05);
+}
+
+.section-header {
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.5rem);
+}
+
+.section-badge {
+  background: #ffffff;
+  color: var(--lux-royal);
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-xs);
+  padding: 6px 14px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.section-header h2 {
+  font-size: clamp(2rem, 1.4rem + 1.8vw, 2.85rem);
+  font-weight: 800;
+  line-height: 1.14;
+}
+
+.section-header p {
+  color: #475569;
+  font-size: 1.02rem;
+  line-height: 1.68;
+}
+
+/* --- 3. Refined Buttons (Whisper Elevation, Zero Bounce) --- */
+.btn,
+.btn-v2 {
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  padding: 13px 24px;
+  min-height: 46px;
+  letter-spacing: -0.005em;
+  transition: transform 0.25s var(--lux-ease), box-shadow 0.25s var(--lux-ease), background 0.25s ease, border-color 0.25s ease;
+  box-shadow: var(--lux-shadow-xs);
+}
+
+.btn::before,
+.btn-v2::before {
+  display: none;
+}
+
+.btn-primary,
+.btn-v2-primary {
+  background: var(--lux-royal);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(8, 67, 156, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-primary:hover,
+.btn-v2-primary:hover {
+  background: #06357D;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(8, 67, 156, 0.32);
+}
+
+.btn-gold {
+  background: var(--lux-leaf);
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(92, 145, 34, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn-gold:hover {
+  background: #4B791A;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(92, 145, 34, 0.34);
+}
+
+.btn-whatsapp {
+  background: #15803D;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(21, 128, 61, 0.22);
+}
+
+.btn-whatsapp:hover {
+  background: #166534;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -4px rgba(21, 128, 61, 0.32);
+}
+
+/* --- 4. Ultra-Clean Architectural Navbar --- */
+.navbar {
+  height: var(--nav-height);
+  transition: background-color 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.navbar.scrolled {
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  border-bottom: 1px solid rgba(7, 29, 73, 0.08);
+  box-shadow: 0 4px 20px rgba(7, 29, 73, 0.05);
+}
+
+.nav-brand-icon {
+  width: 46px;
+  height: 46px;
+  border: 1.5px solid rgba(8, 67, 156, 0.18);
+  box-shadow: var(--lux-shadow-xs);
+}
+
+.nav-brand:hover .nav-brand-icon {
+  transform: scale(1.03);
+}
+
+.nav-brand-text .nav-brand-title {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--lux-ink);
+}
+
+.navbar.transparent .nav-brand-text .nav-brand-title {
+  color: #ffffff;
+}
+
+.nav-brand-text span:not(.nav-brand-title) {
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: var(--lux-leaf-ink);
+}
+
+.navbar.transparent .nav-brand-text span:not(.nav-brand-title) {
+  color: #A3E635;
+}
+
+.navbar.scrolled .nav-links a {
+  color: #334155;
+  font-weight: 600;
+}
+
+.navbar.scrolled .nav-links a:hover {
+  color: var(--lux-royal);
+  background: rgba(8, 67, 156, 0.05);
+}
+
+.navbar.scrolled .nav-links a.active {
+  color: var(--lux-royal);
+  background: rgba(8, 67, 156, 0.08);
+  box-shadow: none;
+}
+
+.nav-cta .btn {
+  background: var(--lux-royal);
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 9px 20px;
+  font-size: 0.84rem;
+  min-height: 40px;
+}
+
+.nav-cta .btn:hover {
+  background: #06357D;
+}
+
+/* --- 5. Home Luxury Hero Polish --- */
+.hero-bento {
+  padding: calc(var(--nav-height) + clamp(2.5rem, 5vw, 4.5rem)) 0 clamp(3rem, 5vw, 4.5rem);
+  background: #ffffff;
+}
+
+.hero-bento-backdrop {
+  background:
+    radial-gradient(ellipse 60% 50% at 85% 15%, rgba(0, 136, 184, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 12% 85%, rgba(92, 145, 34, 0.06) 0%, transparent 65%),
+    linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%);
+}
+
+.hero-bento-dots {
+  opacity: 0.45;
+}
+
+.hero-bento-badge {
+  background: #ffffff;
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-xs);
+  color: var(--lux-ink);
+  font-weight: 600;
+  font-size: 0.78rem;
+}
+
+.hero-bento-title {
+  font-size: clamp(2.3rem, 1.55rem + 2.5vw, 3.65rem);
+  font-weight: 800;
+  line-height: 1.07;
+  color: var(--lux-ink);
+  letter-spacing: -0.035em;
+}
+
+.hero-bento-desc {
+  color: #475569;
+  font-size: 1.06rem;
+  line-height: 1.72;
+}
+
+.hero-bento-secondary-btn {
+  background: #ffffff;
+  border: 1px solid rgba(7, 29, 73, 0.16);
+  color: var(--lux-ink);
+  box-shadow: var(--lux-shadow-xs);
+}
+
+.hero-bento-secondary-btn:hover {
+  border-color: var(--lux-royal);
+  color: var(--lux-royal);
+  background: var(--lux-ice);
+  transform: translateY(-2px);
+}
+
+.hero-bento-trust {
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-sm);
+  border-radius: 14px;
+}
+
+.aspire-stage-frame {
+  padding: 10px;
+  border-radius: 26px;
+  background: #F1F5FA;
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-md);
+}
+
+.aspire-stage-card {
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow: none;
+  border: 1px solid rgba(7, 29, 73, 0.06);
+}
+
+.bento-stat-tile {
+  border-radius: 16px;
+  box-shadow: var(--lux-shadow-sm);
+}
+
+.bento-stat-tile:hover {
+  transform: translateY(-2px);
+}
+
+.bento-tile-cobalt {
+  background: linear-gradient(135deg, #051B47 0%, #08439C 100%);
+}
+
+.bento-tile-leaf {
+  background: linear-gradient(135deg, #3A6410 0%, #5C9122 100%);
+}
+
+.hero-bento-stats-dock {
+  border-radius: 18px;
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-sm);
+  background: #ffffff;
+}
+
+.hero-bento-stat-num {
+  color: var(--lux-ink);
+}
+
+/* --- 6. Calm Luxury Card System Across All Sections --- */
+.program-card,
+.service-card,
+.why-card,
+.value-card,
+.info-feature-card,
+.featured-mbbs-card,
+.featured-pg-card,
+.predictor-controls-card,
+.predictor-results-panel,
+.predictor-college-card,
+.calculator-controls,
+.roadmap-spotlight-card,
+.reviews-summary-card,
+.testimonial-inner,
+.faq-item,
+.contact-form-card,
+.contact-office-head-card,
+.contact-info-card,
+.contact-info-link-card,
+.legal-card,
+.legal-toc-card,
+.fees-matrix-card,
+.degree-card,
+.mock-test-card-v2 {
+  border-radius: 18px;
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-sm);
+  transition: transform 0.28s var(--lux-ease), box-shadow 0.28s var(--lux-ease), border-color 0.28s ease;
+}
+
+.program-card:hover,
+.service-card:hover,
+.why-card:hover,
+.value-card:hover,
+.info-feature-card:hover,
+.featured-mbbs-card:hover,
+.featured-pg-card:hover,
+.predictor-college-card:hover,
+.testimonial-inner:hover,
+.legal-card:hover,
+.degree-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--lux-border-strong);
+  box-shadow: var(--lux-shadow-md);
+}
+
+.service-icon,
+.why-icon,
+.value-icon,
+.info-feature-icon,
+.contact-office-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--lux-ice);
+  border: 1px solid rgba(8, 67, 156, 0.12);
+  color: var(--lux-royal);
+  transition: background 0.25s ease, color 0.25s ease, transform 0.25s var(--lux-ease);
+}
+
+.service-card:hover .service-icon,
+.why-card:hover .why-icon,
+.value-card:hover .value-icon {
+  background: var(--lux-royal);
+  color: #ffffff;
+  border-color: var(--lux-royal);
+  transform: translateY(-2px);
+}
+
+.why-card:hover .why-icon span,
+.value-card:hover .value-icon span {
+  filter: none;
+  color: #ffffff;
+}
+
+.contact-offices-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--lux-ink);
+}
+
+.about-image-wrapper {
+  border-radius: 22px;
+  box-shadow: var(--lux-shadow-md);
+}
+
+.about-image-wrapper .experience-badge {
+  border-radius: 16px;
+  padding: 14px 18px;
+  background: var(--lux-royal);
+  box-shadow: var(--lux-shadow-md);
+  animation: none;
+}
+
+/* --- 7. Deep Sapphire Architectural Sections (Deemed, PG, CTA, Footer) --- */
+.deemed-section,
+.deemed-section-bg {
+  background:
+    radial-gradient(ellipse 65% 50% at 15% 15%, rgba(0, 136, 184, 0.18) 0%, transparent 70%),
+    linear-gradient(155deg, #041638 0%, #072357 60%, #051D4A 100%) !important;
+}
+
+.deemed-toolbar-glass {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+}
+
+.d-card,
+.pg-college-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 18px;
+  box-shadow: none;
+}
+
+.deemed-cell:hover .d-card,
+.pg-college-card:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(130, 194, 54, 0.45);
+  box-shadow: 0 18px 40px rgba(2, 10, 26, 0.35);
+}
+
+.cta-section {
+  background:
+    radial-gradient(ellipse 60% 60% at 85% 20%, rgba(0, 136, 184, 0.25) 0%, transparent 65%),
+    linear-gradient(135deg, #051B47 0%, #08439C 100%);
+  padding: clamp(4rem, 6vw, 5.5rem) 0;
+}
+
+.cta-section::before,
+.cta-section::after {
+  display: none;
+}
+
+.footer {
+  background: #04122E;
+}
+
+/* --- 8. Minimalist Floating Quick Dock --- */
+.quick-fab-dock {
+  right: 18px;
+  bottom: 18px;
+  gap: 8px;
+}
+
+.quick-fab-counsel {
+  background: var(--lux-ink);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: var(--lux-shadow-md);
+  min-height: 44px;
+  padding: 0 16px;
+}
+
+.quick-fab-counsel:hover {
+  background: var(--lux-royal);
+}
+
+.quick-fab-circle {
+  width: 44px;
+  height: 44px;
+  box-shadow: var(--lux-shadow-md);
+}
+
+.quick-fab-wa {
+  background: #15803D;
+}
+
+.quick-fab-top {
+  background: #ffffff;
+  color: var(--lux-ink);
+  border: 1px solid var(--lux-border);
+}
+
+/* --- 9. Unique Heroes Luxury Polish --- */
+.mbbs-hero-unique,
+.about-hero-heritage {
+  background: #051B47;
+}
+
+.mbbs-hero-bg,
+.about-hero-heritage-bg,
+.pg-hero-arched-banner {
+  background:
+    radial-gradient(ellipse 60% 55% at 85% 15%, rgba(0, 136, 184, 0.24) 0%, transparent 65%),
+    radial-gradient(ellipse 45% 45% at 15% 85%, rgba(92, 145, 34, 0.16) 0%, transparent 65%),
+    linear-gradient(145deg, #041638 0%, #08439C 100%);
+}
+
+.mbbs-white-showcase,
+.about-heritage-white-card {
+  border-radius: 22px;
+  box-shadow: var(--lux-shadow-lg);
+}
+
+.pg-hero-arched-banner {
+  border-radius: 28px;
+  box-shadow: var(--lux-shadow-lg);
+}
+
+.pg-deck-white-card {
+  border-radius: 18px;
+  border: 1px solid var(--lux-border);
+  box-shadow: var(--lux-shadow-md);
+}
+
+.mdms-portrait-frame {
+  border-radius: 20px;
+  box-shadow: var(--lux-shadow-md);
+}
+
+.legal-masthead-card {
+  border-radius: 20px;
+  box-shadow: var(--lux-shadow-sm);
+}
+
+/* Remove floating animation jitter on desktop */
+.hero-v2-card-main,
+.hero-v2-card-stat-1,
+.hero-v2-card-stat-2,
+.hero-v2-center-visual {
+  animation: none !important;
+}

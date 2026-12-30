@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
+import { AspireIcon } from './AspireIcon';
 
 export function CtaSection({
-  heading = 'Ready to Start Your MBBS Journey?',
-  description = 'Get free expert counselling today and take the first step towards becoming a doctor.',
-  primaryLabel = 'Apply Now',
-  primaryIcon = '\u{1F4CB}',
-  secondaryLabel = 'Free Counselling',
-  secondaryIcon = '\u{1F4AC}',
+  heading = 'Plan Your Medical Seat With Clarity',
+  description = 'Book a free counselling conversation to map out realistic colleges, total fees, and round-by-round deadlines.',
+  primaryLabel = 'Book Free Call',
+  primaryIcon = 'clipboard',
+  secondaryLabel = 'Talk to an Advisor',
+  secondaryIcon = 'message',
   contactPath = '/#contact-section',
   showWhatsapp = true,
 }) {
@@ -14,14 +15,17 @@ export function CtaSection({
     <section className="cta-section">
       <div className="container">
         <div className="cta-content reveal-scale">
+          <div className="cta-brand-emblem" aria-hidden="true">
+            <img src="/images/aspire-logo.png" alt="" loading="lazy" />
+          </div>
           <h2>{heading}</h2>
           <p>{description}</p>
           <div className="cta-buttons">
             <Link to={contactPath} className="btn btn-gold">
-              {primaryIcon ? <span aria-hidden="true">{primaryIcon}</span> : null} {primaryLabel}
+              {primaryIcon ? <AspireIcon name={primaryIcon} size={17} /> : null} {primaryLabel}
             </Link>
             <Link to={contactPath} className="btn btn-outline">
-              {secondaryIcon ? <span aria-hidden="true">{secondaryIcon}</span> : null}{' '}
+              {secondaryIcon ? <AspireIcon name={secondaryIcon} size={17} /> : null}{' '}
               {secondaryLabel}
             </Link>
             {showWhatsapp ? (

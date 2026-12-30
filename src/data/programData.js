@@ -7,25 +7,25 @@ export const mbbsStats = [
 
 export const mbbsQuotas = [
   {
-    icon: '\u{1F3EB}',
+    icon: 'building',
     title: 'MCC All India & State Merit',
     description:
       'Strategic choice filling for 15% All India Quota (MCC) and 85% State Quota counselling across government and private medical colleges.',
   },
   {
-    icon: '\u{1F3DB}',
+    icon: 'graduation',
     title: 'Deemed University Seats',
     description:
       'Complete admission support for 58+ NMC-recognized deemed universities like KMC Manipal, Symbiosis, D.Y. Patil, JSS, and Sri Ramachandra.',
   },
   {
-    icon: '\u{1F3C6}',
+    icon: 'award',
     title: 'Management Quota',
     description:
       'Transparent admission assistance for management quota seats in top private medical colleges matching your NEET UG score and budget.',
   },
   {
-    icon: '\u{1F30E}',
+    icon: 'globe',
     title: 'NRI & Sponsored Quota',
     description:
       'End-to-end help with NRI sponsorship eligibility, embassy affidavits, fee structuring, and allotment in premier private & deemed colleges.',
@@ -73,24 +73,24 @@ export const mbbsCounsellingSteps = [
 
 export const mbbsEligibilityDocs = [
   {
-    icon: '\u2714\uFE0F',
+    icon: 'check',
     title: 'NEET UG Qualified',
     description: 'Valid NEET UG score above the category qualifying cutoff as per NMC guidelines.',
   },
   {
-    icon: '\u{1F4DA}',
+    icon: 'clipboard',
     title: '10+2 PCB Aggregate',
     description:
       'Minimum 50% in Physics, Chemistry & Biology for General (40% for reserved categories) with English.',
   },
   {
-    icon: '\u{1F4C4}',
+    icon: 'file',
     title: 'Academic & Identity Docs',
     description:
       '10th & 12th mark sheets, NEET admit card & rank card, TC/Migration, Birth Certificate, and Aadhaar/Passport.',
   },
   {
-    icon: '\u{1F6C2}',
+    icon: 'shield',
     title: 'NRI / Domicile Papers',
     description:
       'Domicile/caste certificates for state quota, or sponsor passport, relationship proof & embassy affidavit for NRI seats.',
@@ -124,7 +124,7 @@ export const mbbsFaqs = [
       '15% of seats in Deemed Universities are reserved for NRI/PIO/OCI/Foreign Nationals or NRI-sponsored candidates. You need a valid first-degree or eligible NRI sponsor with notarized sponsorship and passport documents.',
   },
   {
-    question: 'Can Career Tripod assist in Mop-Up and Stray Vacancy rounds?',
+    question: 'Can Aspire Education Solution assist in Mop-Up and Stray Vacancy rounds?',
     answer:
       'Yes, we track seat matrices across MCC and state portals through every round including Mop-Up and Stray Vacancy so you do not miss late-stage opportunities.',
   },
@@ -139,19 +139,19 @@ export const neetPgStats = [
 
 export const neetPgTracks = [
   {
-    icon: '\u{1FA7A}',
+    icon: 'stethoscope',
     title: 'MD (Doctor of Medicine)',
     description:
       'Guidance for top clinical & para-clinical MD seats including Radio-Diagnosis, General Medicine, Dermatology, Paediatrics, Psychiatry, and Anaesthesiology.',
   },
   {
-    icon: '\u{1F52C}',
+    icon: 'microscope',
     title: 'MS (Master of Surgery)',
     description:
       'Targeted counselling for General Surgery, Orthopaedics, Obstetrics & Gynaecology, Ophthalmology, and ENT in high-patient-load teaching hospitals.',
   },
   {
-    icon: '\u{1F30E}',
+    icon: 'globe',
     title: 'Deemed, Management & NRI Quota',
     description:
       'Specialized admission support for Deemed Universities, Private PG colleges, Management, and NRI/Sponsored PG seats across India.',
@@ -160,32 +160,32 @@ export const neetPgTracks = [
 
 export const neetPgBranches = [
   {
-    icon: '\u{1F4F7}',
+    icon: 'target',
     title: 'MD Radio-Diagnosis',
     description: 'High-demand diagnostic imaging branch with strong clinical exposure and career scope.',
   },
   {
-    icon: '\u2764\uFE0F',
+    icon: 'heart',
     title: 'MD General Medicine',
     description: 'Core internal medicine residency with pathways to DM super-specialties.',
   },
   {
-    icon: '\u{1F9B4}',
+    icon: 'shield',
     title: 'MS Orthopaedics',
     description: 'Hands-on trauma, joint replacement, and reconstructive surgery training.',
   },
   {
-    icon: '\u{1F476}',
+    icon: 'stethoscope',
     title: 'MS OBG & MD Paediatrics',
     description: 'High-volume maternal, neonatal, and child healthcare clinical residencies.',
   },
   {
-    icon: '\u{1FA79}',
+    icon: 'microscope',
     title: 'MS General Surgery',
     description: 'Comprehensive surgical foundation across general, GI, and laparoscopic procedures.',
   },
   {
-    icon: '\u{1F441}\uFE0F',
+    icon: 'award',
     title: 'MD Dermatology & MS Ophthal',
     description: 'Balanced clinical-surgical specialties with high outpatient procedural demand.',
   },
@@ -232,25 +232,25 @@ export const neetPgCounsellingSteps = [
 
 export const neetPgDocuments = [
   {
-    icon: '\u{1F393}',
+    icon: 'graduation',
     title: 'MBBS Degree & Marksheets',
     description:
       'MBBS Provisional/Permanent Degree Certificate along with First, Second, and Final Professional marksheets.',
   },
   {
-    icon: '\u{1F4CB}',
+    icon: 'clipboard',
     title: 'NEET PG Scorecard & Admit Card',
     description:
       'NBEMS NEET PG Admit Card, Rank Letter, and MCC/State allotment letter.',
   },
   {
-    icon: '\u{1F3E5}',
+    icon: 'building',
     title: 'Internship & Registration',
     description:
       'Compulsory Rotating Internship Completion Certificate and Permanent/Provisional NMC or State Medical Council Registration.',
   },
   {
-    icon: '\u{1F6C2}',
+    icon: 'shield',
     title: 'Identity & NRI Sponsorship',
     description:
       'Government photo ID, attempt/character certificates, and valid NRI sponsor documents if applying under NRI quota.',

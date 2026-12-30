@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { useEnquiryModal } from '../context/EnquiryModalContext';
 import { budgetOptions, indianStates } from '../data/siteData';
+import { AspireIcon } from './AspireIcon';
 
 const initialValues = {
   name: '',
@@ -42,10 +44,10 @@ function validateField(field, value, programType) {
 
 export function EnquiryPopupModal() {
   const { pathname } = useLocation();
+  const { enquiryRequest, closeEnquiryModal } = useEnquiryModal();
   const dialogRef = useRef(null);
   const firstInputRef = useRef(null);
   const fieldRefs = useRef({});
-  const hasAutoOpenedRef = useRef(false);
 
   const [programType, setProgramType] = useState(() =>
     pathname === '/neet-pg' || pathname === '/md-ms-admission' ? 'NEET PG' : 'MBBS'
@@ -55,21 +57,18 @@ export function EnquiryPopupModal() {
   const [errors, setErrors] = useState({});
   const [statusMessage, setStatusMessage] = useState('');
 
-  // Open automatically when a visitor lands on the website (once per page load, after loader fade)
+  // Open on demand from any CTA / Navbar / Shortlist button
   useEffect(() => {
-    if (hasAutoOpenedRef.current) return undefined;
-    hasAutoOpenedRef.current = true;
-
-    const timer = window.setTimeout(() => {
-      const dialog = dialogRef.current;
-      if (dialog && !dialog.open) {
-        dialog.showModal();
-        firstInputRef.current?.focus();
-      }
-    }, 900);
-
-    return () => window.clearTimeout(timer);
-  }, []);
+    if (!enquiryRequest.open) return;
+    if (enquiryRequest.program === 'NEET PG' || enquiryRequest.program === 'MBBS') {
+      setProgramType(enquiryRequest.program);
+    }
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+      firstInputRef.current?.focus();
+    }
+  }, [enquiryRequest]);
 
   // Fallback light-dismiss for browsers without native <dialog closedby="any">
   useEffect(() => {
@@ -113,6 +112,7 @@ export function EnquiryPopupModal() {
       dialog.returnValue = '';
       dialog.close();
     }
+    closeEnquiryModal();
   };
 
   const handleProgramSwitch = (nextProgram) => {
@@ -239,16 +239,21 @@ export function EnquiryPopupModal() {
     >
       <div className="welcome-dialog-shell">
         <div className="welcome-dialog-header">
-          <div className="welcome-dialog-brand">
-            <span className="welcome-dialog-badge">
-              <span className="hero-v2-badge-dot" aria-hidden="true" />
-              Free Admission Counselling
-            </span>
-            <h1 id="welcome-enquiry-title">Get Your Personalized College Shortlist</h1>
-            <p>
-              Talk to Career Tripod&apos;s senior counsellors for MBBS &amp; NEET PG (MD/MS)
-              admissions across India.
-            </p>
+          <div className="welcome-dialog-brand-row">
+            <div className="welcome-dialog-logo">
+              <img src="/images/aspire-logo.png" alt="Aspire Education Solution Logo" />
+            </div>
+            <div className="welcome-dialog-brand">
+              <span className="welcome-dialog-badge">
+                <span className="hero-v2-badge-dot" aria-hidden="true" />
+                Free Admission Counselling
+              </span>
+              <h1 id="welcome-enquiry-title">Get Your Personalized College Shortlist</h1>
+              <p>
+                Talk to Aspire Education Solution&apos;s senior counsellors for MBBS &amp; NEET PG (MD/MS)
+                admissions across India.
+              </p>
+            </div>
           </div>
           <button
             type="button"
@@ -471,7 +476,7 @@ export function EnquiryPopupModal() {
 
             <div className="welcome-dialog-actions">
               <button type="submit" className="btn btn-whatsapp contact-submit-btn">
-                <span aria-hidden="true">&#128172;</span> Get Free Counselling on WhatsApp
+                <AspireIcon name="message" size={17} /> Get Free Counselling on WhatsApp
               </button>
             </div>
 

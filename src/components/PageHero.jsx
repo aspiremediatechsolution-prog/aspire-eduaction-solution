@@ -45,7 +45,12 @@ export function PageHero({
             </nav>
 
             <div className="inner-hero-badge">
-              <span className="inner-hero-badge-dot" aria-hidden="true" />
+              <img
+                src="/images/aspire-logo.png"
+                alt=""
+                className="inner-hero-badge-logo"
+                aria-hidden="true"
+              />
               <span>{badgeText}</span>
             </div>
 

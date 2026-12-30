@@ -1,5 +1,5 @@
 /* ============================================
-   Career Tripod - Responsive CSS
+   Aspire Education Solution - Responsive CSS
    Complete Responsive System
    ============================================ */
 
@@ -702,10 +702,92 @@
 }
 
 /* ============================================
-   FOOTER PRESENCE
+   FOOTER PRESENCE & OFFICES RESPONSIVE SYSTEM
    ============================================ */
+.footer-office-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.footer-office-list .footer-office {
+  margin-bottom: 0;
+  padding: 14px 16px;
+}
+
+.footer-office-name {
+  padding-right: 96px;
+  line-height: 1.35;
+}
+
+.footer-office p {
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+
+.footer-office-badge-branch {
+  background: rgba(0, 147, 201, 0.85);
+}
+
+@media (max-width: 1024px) {
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 32px;
+  }
+
+  .footer-offices {
+    grid-column: 1 / -1;
+  }
+
+  .footer-office-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .footer-offices {
+    grid-column: auto;
+  }
+
+  .footer-office-list {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .footer-office-name {
+    padding-right: 88px;
+  }
+
+  .footer-bottom {
+    padding-bottom: 76px;
+  }
+}
+
+@media (max-width: 420px) {
+  .footer-office-list .footer-office {
+    padding: 12px 13px;
+  }
+
+  .footer-office-name {
+    padding-right: 0;
+    padding-top: 18px;
+  }
+
+  .footer-office-badge {
+    font-size: 0.56rem;
+    padding: 2px 8px;
+  }
+}
+
 .footer-presence {
-  margin: 16px 0;
+  margin: 16px 0 0;
   padding: 14px;
   background: rgba(255,255,255,0.03);
   border-radius: 12px;
@@ -734,15 +816,15 @@
   border-radius: 20px;
   font-size: 0.75rem;
   font-weight: 600;
-  background: rgba(15,169,88,0.1);
+  background: rgba(101,158,38,0.1);
   color: rgba(255,255,255,0.85);
-  border: 1px solid rgba(15,169,88,0.2);
+  border: 1px solid rgba(101,158,38,0.2);
   transition: all 0.3s ease;
 }
 
 .presence-tag:hover {
-  background: rgba(15,169,88,0.2);
-  border-color: rgba(15,169,88,0.4);
+  background: rgba(101,158,38,0.2);
+  border-color: rgba(101,158,38,0.4);
   transform: translateY(-2px);
 }
 

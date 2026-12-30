@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react';
-import { budgetOptions, gmbProfileUrl, indianStates } from '../data/siteData';
+import { budgetOptions, indianStates } from '../data/siteData';
+import { AspireIcon } from './AspireIcon';
 
 const initialValues = {
   name: '',
@@ -371,7 +372,7 @@ export function ContactSection({
                   id="whatsappSubmit"
                   className="btn btn-whatsapp contact-submit-btn"
                 >
-                  <span aria-hidden="true">&#128172;</span> Send on WhatsApp
+                  <AspireIcon name="message" size={18} /> Send on WhatsApp
                 </button>
               </div>
 
@@ -383,36 +384,28 @@ export function ContactSection({
 
           <div className="reveal-right contact-offices-col">
             <h3 className="contact-offices-heading">
-              <span aria-hidden="true">&#127968;</span> Our Offices
+              <AspireIcon name="building" size={19} /> Our Offices
             </h3>
 
             <div className="contact-office-head-card">
               <div className="contact-office-badge">HEAD OFFICE</div>
               <div className="contact-office-head-inner">
                 <div className="contact-office-icon" aria-hidden="true">
-                  &#128205;
+                  <AspireIcon name="pin" size={20} />
                 </div>
                 <div>
-                  <h4 className="contact-office-head-title">Mumbai (Head Office)</h4>
+                  <h4 className="contact-office-head-title">Delhi Office (Head Office)</h4>
                   <p className="contact-office-head-text">
-                    Unit No. 30, The Great Eastern Galleria, Sector 4, Nerul, Navi Mumbai &ndash;
-                    400706
+                    Gate No-5, Metro Station, A- 1504, 15th Floor Statesman House Barakhamba Road,
+                    Connaught place, Barakhamba, New Delhi, Delhi 110001
                   </p>
-                  <a
-                    href={gmbProfileUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="contact-office-gmb-link"
-                  >
-                    Open in Google Maps &amp; Reviews &#8599;
-                  </a>
                 </div>
               </div>
             </div>
 
             <div className="contact-info-card">
               <div className="contact-office-icon" aria-hidden="true">
-                &#128222;
+                <AspireIcon name="phone" size={20} />
               </div>
               <div>
                 <h4 className="contact-info-title">Call Us</h4>
@@ -422,30 +415,13 @@ export function ContactSection({
 
             <div className="contact-info-card">
               <div className="contact-office-icon" aria-hidden="true">
-                &#9993;
+                <AspireIcon name="mail" size={20} />
               </div>
               <div>
                 <h4 className="contact-info-title">Email Us</h4>
-                <p className="contact-info-text">info@careertripod.in</p>
+                <p className="contact-info-text">info@aspireeducationsolution.in</p>
               </div>
             </div>
-
-            <a
-              href={gmbProfileUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="contact-info-link-card"
-            >
-              <div className="contact-office-icon" aria-hidden="true">
-                &#9733;
-              </div>
-              <div>
-                <h4 className="contact-info-title">Google Business Profile</h4>
-                <p className="contact-info-text">
-                  View verified reviews, photos &amp; directions &#8599;
-                </p>
-              </div>
-            </a>
           </div>
         </div>
       </div>

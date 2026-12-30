@@ -1,204 +1,204 @@
 export const services = [
   {
-    icon: '\u{1F393}',
-    title: 'MBBS Admission Guidance',
-    description: 'End-to-end counselling and admission support for top medical colleges.',
+    icon: 'graduation',
+    title: 'MBBS Seat Strategy',
+    description: 'Rank-matched shortlists and round planning for government, private, and deemed medical colleges.',
   },
   {
-    icon: '\u{1F30E}',
-    title: 'NRI Quota Admission',
-    description: 'Secure NRI quota seats in premier medical institutions with expert guidance.',
+    icon: 'globe',
+    title: 'NRI & OCI Pathways',
+    description: 'Clean sponsor verification, embassy affidavit checklists, and dedicated NRI seat mapping.',
   },
   {
-    icon: '\u{1F3C6}',
-    title: 'Management Quota',
-    description: 'Access management quota seats in top-rated medical colleges.',
+    icon: 'award',
+    title: 'Management Quota Desk',
+    description: 'Transparent fee audits for management seats across high-exposure private campuses.',
   },
   {
-    icon: '\u{1F4B3}',
-    title: 'Sponsored Seats',
-    description: 'Get sponsored seat admissions with complete documentation support.',
+    icon: 'shield',
+    title: 'Sponsored Seat Advisory',
+    description: 'Structured documentation checks and timely portal support for institutional sponsored seats.',
   },
   {
-    icon: '\u{1F4CB}',
-    title: 'NEET Counselling',
-    description: 'Expert NEET counselling for All India, State, and mop-up rounds.',
+    icon: 'clipboard',
+    title: 'Multi-Round Choice Locking',
+    description: 'Smart preference order building across MCC All India, State, Mop-Up, and Stray rounds.',
   },
   {
-    icon: '\u{1F3DB}',
-    title: 'College Selection',
-    description: 'Personalized college selection based on score, budget, and preference.',
+    icon: 'building',
+    title: 'Campus & Budget Fit',
+    description: 'Side-by-side comparison of tuition, hostel outlay, OPD patient load, and bond clauses.',
   },
   {
-    icon: '\u{1F4C4}',
-    title: 'Documentation Support',
-    description: 'Complete assistance with paperwork, affidavits, and certificates.',
+    icon: 'file',
+    title: 'Paperwork & Reporting Care',
+    description: 'Pre-reporting verification of certificates, gap affidavits, and university admission letters.',
   },
 ];
 
 export const heroStats = [
-  { target: 1000, suffix: '+', label: 'Students Guided' },
-  { target: 200, suffix: '+', label: 'Medical Colleges' },
-  { target: 10, suffix: '+', label: 'Years Experience' },
-  { target: 95, suffix: '%', label: 'Success Rate' },
+  { target: 1000, suffix: '+', label: 'Aspirants Mentored' },
+  { target: 200, suffix: '+', label: 'Campus Network' },
+  { target: 10, suffix: '+', label: 'Years Advising' },
+  { target: 95, suffix: '%', label: 'Placement Rate' },
 ];
 
 export const processSteps = [
   {
     step: 1,
-    title: 'Free Counselling',
+    title: 'Discovery Call',
     description:
-      'Get a free one-on-one session with our expert advisors to understand your options and eligibility.',
+      'Sit down for a zero-obligation consultation to review realistic quotas, open states, and timelines.',
   },
   {
     step: 2,
-    title: 'Profile Evaluation',
+    title: 'Rank & Budget Audit',
     description:
-      'We evaluate your NEET score, academic records, and preferences to find the best-fit colleges.',
+      'We weigh your NEET score, domicile eligibility, category, and total five-year family budget.',
   },
   {
     step: 3,
-    title: 'College Selection',
+    title: 'Smart Shortlist',
     description:
-      'Based on your profile, we shortlist the best colleges matching your budget and career goals.',
+      'Receive a curated list of medical campuses ranked by clinical exposure, recognition, and fee clarity.',
   },
   {
     step: 4,
-    title: 'Documentation',
+    title: 'Document Readiness',
     description:
-      'Our team helps you prepare and verify all required documents and admission forms.',
+      'Our desk double-checks every mark sheet, affidavit, and NRI credential before portals lock.',
   },
   {
     step: 5,
-    title: 'Admission Letter',
+    title: 'Allotment Support',
     description:
-      'We secure your admission letter and ensure all formalities are completed on time.',
+      'Stay ahead of Round 1, Round 2, Mop-Up, and Stray Vacancy cutoffs to confirm your strongest seat.',
   },
   {
     step: 6,
-    title: 'Reporting',
+    title: 'Campus Onboarding',
     description:
-      'We guide you through the final reporting process at your college for a smooth transition.',
+      'Step-by-step help with final college reporting, fee receipts, and smooth transition to campus life.',
   },
 ];
 
 export const homeWhyChooseUs = [
   {
-    icon: '\u{1F468}\u200D\u{1F393}',
-    title: 'Experienced Counsellors',
+    icon: 'graduation',
+    title: 'Specialist Advisors',
     description:
-      '50+ experienced counsellors who have guided thousands of students to their dream colleges.',
+      '50+ seasoned medical counsellors who work exclusively on UG MBBS and PG MD/MS/DNB admissions.',
   },
   {
-    icon: '\u{1F50D}',
-    title: 'Transparent Process',
+    icon: 'search',
+    title: 'Zero Hidden Surprises',
     description:
-      'Complete transparency - no hidden charges, no false promises, just honest guidance.',
+      'Every tuition figure, refundable deposit, and bond condition is laid out clearly before you commit.',
   },
   {
-    icon: '\u{1F4B0}',
-    title: 'Affordable Fees',
+    icon: 'wallet',
+    title: 'Budget-First Mapping',
     description:
-      'Premium guidance at affordable prices with flexible payment options for every student.',
+      'We prioritize campuses that deliver strong clinical training without straining your family finances.',
   },
   {
-    icon: '\u2714\uFE0F',
-    title: '100% Guidance',
+    icon: 'check',
+    title: 'Start-to-Seat Support',
     description:
-      'End-to-end support from counselling to college reporting - we are with you every step.',
+      'From choice filling strategy to final campus reporting, one dedicated team stays accountable.',
   },
   {
-    icon: '\u26A1',
-    title: 'Fast Admission Support',
+    icon: 'zap',
+    title: 'Deadline Precision',
     description:
-      'Quick processing ensuring you never miss important admission deadlines.',
+      'Real-time alerts for MCC and state portal registrations so you never miss a crucial cutoff window.',
   },
   {
-    icon: '\u{1F4AC}',
-    title: '24\u00D77 Student Assistance',
+    icon: 'message',
+    title: 'Direct Counsellor Access',
     description:
-      'Round-the-clock support via phone, WhatsApp, and email for all your queries.',
+      'Fast, practical answers during high-stakes counselling weeks whenever a tough choice comes up.',
   },
 ];
 
 export const aboutWhyTrustUs = [
   {
-    icon: '\u{1F468}\u200D\u{1F393}',
-    title: '50+ Expert Counsellors',
+    icon: 'graduation',
+    title: '50+ Dedicated Counsellors',
     description:
-      'Deep knowledge of medical admissions across India with personalized guidance for every student.',
+      'Focused exclusively on Indian medical admissions with up-to-date insight across states and deemed portals.',
   },
   {
-    icon: '\u{1F50D}',
-    title: '100% Transparent Process',
+    icon: 'search',
+    title: 'Fact-Based Guidance',
     description:
-      'No hidden fees, no false promises. Every step of the admission process is explained clearly upfront.',
+      'Realistic cutoff ranges and full fee sheets upfront — never inflated promises or last-minute surprises.',
   },
   {
-    icon: '\u{1F4B0}',
-    title: 'Affordable Fee Structure',
+    icon: 'wallet',
+    title: 'Transparent Fee Comparison',
     description:
-      'Premium guidance at student-friendly prices with flexible payment options for every family.',
+      'Clear side-by-side totals including tuition, hostel, mess, and caution deposits for every shortlist option.',
   },
   {
-    icon: '\u2714\uFE0F',
-    title: 'End-to-End Support',
+    icon: 'check',
+    title: 'Complete Journey Coverage',
     description:
-      'From first counselling session to college reporting - we are with you at every stage of the journey.',
+      'Hands-on help spanning eligibility checks, portal choice locking, verification, and final onboarding.',
   },
   {
-    icon: '\u26A1',
-    title: 'Quick Processing',
+    icon: 'zap',
+    title: 'Timely Round Execution',
     description:
-      'Fast and efficient application processing ensuring you never miss important admission deadlines.',
+      'Active monitoring of seat matrices and mop-up schedules so strong opportunities are captured early.',
   },
   {
-    icon: '\u{1F4AC}',
-    title: '24\u00D77 Availability',
+    icon: 'message',
+    title: 'Always-Ready Support',
     description:
-      'Round-the-clock support via phone, WhatsApp, and email. We are always just a call away.',
+      'Calm, responsive communication for both students and parents throughout every counselling round.',
   },
 ];
 
 export const aboutValues = [
   {
-    icon: '\u{1F3AF}',
+    icon: 'target',
     title: 'Our Mission',
     description:
-      'To provide accessible, transparent, and result-oriented MBBS admission guidance to every medical aspirant, regardless of their background or NEET score.',
+      'To bring structure, honesty, and clarity to medical admissions so every deserving aspirant finds the right college for their score and goals.',
   },
   {
-    icon: '\u{1F4A1}',
+    icon: 'compass',
     title: 'Our Vision',
     description:
-      "To become India's most trusted and comprehensive medical education consultancy, bridging the gap between aspiring doctors and quality medical institutions.",
+      'To set the benchmark in ethical medical admission advisory across India — trusted equally by aspiring doctors and their families.',
   },
   {
-    icon: '\u{1F91D}',
-    title: 'Our Values',
+    icon: 'shield',
+    title: 'Our Core Ethos',
     description:
-      'Integrity, transparency, student-first approach, and relentless commitment to helping every student achieve their medical education dreams.',
+      'Straightforward facts, thorough paperwork, student-first recommendations, and steady guidance from inquiry to campus entry.',
   },
 ];
 
 export const testimonials = [
   {
-    text: '"Career Tripod made my dream of becoming a doctor a reality. Their expert guidance helped me secure admission in D.Y. Patil Medical College, Maharashtra. I am forever grateful for their support throughout the entire process."',
+    text: '"Their shortlist saved us weeks of confusion. We knew the exact fee structure and clinical exposure before locking choices, and I secured my MBBS seat at D.Y. Patil Medical College without stress."',
     name: 'Rahul Sharma',
     college: 'D.Y. Patil Medical College, Maharashtra',
   },
   {
-    text: '"I got my MBBS admission in Kasturba Medical College through Career Tripod. The entire process was smooth and transparent. Their team handled everything from documentation to counselling. Highly recommended!"',
+    text: '"Every round was explained calmly with backup options ready. From document prep to reporting at Kasturba Medical College, the team stayed reachable and genuinely transparent."',
     name: 'Priya Patel',
     college: 'Kasturba Medical College, Manipal',
   },
   {
-    text: '"With a NEET score of 450, I thought my chances were limited. But Career Tripod guided me to SRM Medical College through management quota. Their expertise is unmatched!"',
+    text: '"Scoring 450 in NEET left me unsure where to apply. Aspire mapped out realistic management quota choices and helped me confirm my admission at SRM Medical College smoothly."',
     name: 'Amit Kumar',
     college: 'SRM Medical College, Chennai',
   },
   {
-    text: '"The counselling session was incredibly helpful. The team took time to understand my preferences and matched me with the perfect college. Thank you Career Tripod for everything!"',
+    text: '"Instead of pushing random colleges, they listened to our budget and location preference first. That honest approach helped me land at JSS Medical College, Mysuru."',
     name: 'Sneha Reddy',
     college: 'JSS Medical College, Mysuru',
   },
@@ -243,10 +243,10 @@ export const faqs = [
   {
     question: 'Can I get MBBS admission without NEET?',
     answer:
-      "No, NEET is mandatory for all MBBS admissions in India as per NMC guidelines. However, with Career Tripod's expert guidance, we help you explore the best available options based on your NEET score, including management and NRI quota seats.",
+      "No, NEET is mandatory for all MBBS admissions in India as per NMC guidelines. However, with Aspire Education Solution's expert guidance, we help you explore the best available options based on your NEET score, including management and NRI quota seats.",
   },
   {
-    question: 'How does Career Tripod help with admissions?',
+    question: 'How does Aspire Education Solution help with admissions?',
     answer:
       'We provide end-to-end support including free counselling, college selection, application assistance, document preparation, admission letter procurement, travel arrangements, and hostel coordination.',
   },
@@ -296,7 +296,3 @@ export const indianStates = [
   'Uttarakhand',
   'West Bengal',
 ];
-
-export const presenceCities = ['Delhi', 'Lucknow', 'Pune', 'Ahmedabad', 'Kolkata'];
-
-export const gmbProfileUrl = 'https://share.google/PbV5cd9b74AXwdLl2';

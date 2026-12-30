@@ -1,10 +1,16 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { useEnquiryModal } from '../context/EnquiryModalContext';
 
 export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname, hash } = useLocation();
+  const { openEnquiryModal } = useEnquiryModal();
+  const isLightPageTop =
+    pathname === '/neet-pg' ||
+    pathname === '/md-ms-admission' ||
+    pathname === '/privacy-policy';
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -37,15 +43,6 @@ export function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
-  const applyTarget =
-    pathname === '/mbbs'
-      ? '/mbbs#contact-section'
-      : pathname === '/neet-pg'
-        ? '/neet-pg#contact-section'
-        : pathname === '/md-ms-admission'
-          ? '/md-ms-admission#contact-section'
-          : '/#contact-section';
-
   return (
     <header>
       <a href="#main-content" className="skip-link visually-hidden">
@@ -59,68 +56,85 @@ export function Navbar() {
       />
 
       <nav
-        className={`navbar has-transparent ${scrolled ? 'scrolled' : 'transparent'}`}
+        className={`navbar navbar--floating has-transparent ${
+          scrolled || isLightPageTop ? 'scrolled' : 'transparent'
+        }`}
         aria-label="Primary"
       >
-        <div className="container">
+        <div className="container navbar-inner">
           <Link to="/" className="nav-brand" onClick={closeMenu}>
             <div className="nav-brand-icon">
-              <img src="/images/logo-removebg-preview.png" alt="Career Tripod Logo" />
+              <img src="/images/aspire-logo.png" alt="Aspire Education Solution Logo" />
             </div>
             <div className="nav-brand-text">
-              <span className="nav-brand-title">Career Tripod</span>
-              <span>Your Trusted Medical Partner</span>
+              <span className="nav-brand-title">Aspire Education Solution</span>
+              <span>Elegance in Education</span>
             </div>
           </Link>
 
           <div id="primary-nav" className={`nav-links${menuOpen ? ' open' : ''}`}>
-            <NavLink
-              to="/"
-              end
-              className={({ isActive }) => (isActive ? 'active' : undefined)}
-              onClick={closeMenu}
-            >
-              Home
-            </NavLink>
-            <NavLink
-              to="/mbbs"
-              className={({ isActive }) => (isActive ? 'active' : undefined)}
-              onClick={closeMenu}
-            >
-              MBBS
-            </NavLink>
-            <NavLink
-              to="/neet-pg"
-              className={({ isActive }) => (isActive ? 'active' : undefined)}
-              onClick={closeMenu}
-            >
-              NEET PG
-            </NavLink>
-            <NavLink
-              to="/md-ms-admission"
-              className={({ isActive }) => (isActive ? 'active' : undefined)}
-              onClick={closeMenu}
-            >
-              MD/MS Admission
-            </NavLink>
-            <NavLink
-              to="/about"
-              className={({ isActive }) => (isActive ? 'active' : undefined)}
-              onClick={closeMenu}
-            >
-              About
-            </NavLink>
-            <NavLink
-              to="/privacy-policy"
-              className={({ isActive }) => (isActive ? 'active' : undefined)}
-              onClick={closeMenu}
-            >
-              Privacy Policy
-            </NavLink>
+            <div className="nav-links-tray">
+              <NavLink
+                to="/"
+                end
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+                onClick={closeMenu}
+              >
+                Home
+              </NavLink>
+              <NavLink
+                to="/mbbs"
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+                onClick={closeMenu}
+              >
+                MBBS
+              </NavLink>
+              <NavLink
+                to="/neet-pg"
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+                onClick={closeMenu}
+              >
+                NEET PG
+              </NavLink>
+              <NavLink
+                to="/md-ms-admission"
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+                onClick={closeMenu}
+              >
+                MD/MS
+              </NavLink>
+              <NavLink
+                to="/about"
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+                onClick={closeMenu}
+              >
+                About
+              </NavLink>
+              <NavLink
+                to="/privacy-policy"
+                className={({ isActive }) => (isActive ? 'active' : undefined)}
+                onClick={closeMenu}
+              >
+                Privacy
+              </NavLink>
+            </div>
             <div className="nav-cta">
-              <Link to={applyTarget} className="btn btn-gold" onClick={closeMenu}>
-                Apply Now
-              </Link>
+              <button
+                type="button"
+                className="btn nav-cta-btn"
+                onClick={() => {
+                  closeMenu();
+                  openEnquiryModal({
+                    program:
+                      pathname === '/neet-pg' || pathname === '/md-ms-admission'
+                        ? 'NEET PG'
+                        : 'MBBS',
+                  });
+                }}
+              >
+                <span>Apply Now</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
             </div>
           </div>
 

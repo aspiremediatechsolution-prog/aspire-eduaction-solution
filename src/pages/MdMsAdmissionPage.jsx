@@ -2,6 +2,10 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatedCounter } from '../components/AnimatedCounter';
 import { ContactSection } from '../components/ContactSection';
+import {
+  HeroFloatingMedical3D,
+  Scroll3DParallaxBand,
+} from '../components/FloatingMedical3D';
 import { CtaSection } from '../components/CtaSection';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { SEO } from '../components/SEO';
@@ -37,75 +41,52 @@ export function MdMsAdmissionPage() {
   return (
     <>
       <SEO
-        title="NEET PG 2026 — MD & MS Admission Guide | Career Tripod"
-        description="NEET PG 2026 MD & MS Admission Guide by Career Tripod. Expert guidance on branch selection, closing cutoffs, management quota seats, and counselling strategy."
-        canonical="https://careertripod.in/md-ms-admission"
+        title="NEET PG 2026 — MD & MS Admission Guide | Aspire Education Solution"
+        description="NEET PG 2026 MD & MS Admission Guide by Aspire Education Solution. Expert guidance on branch selection, closing cutoffs, management quota seats, and counselling strategy."
+        canonical="https://aspireeducationsolution.in/md-ms-admission"
       />
 
-      {/* ========== HERO SECTION ========== */}
-      <section className="hero-v2 pg-hero-section" id="home">
-        <div className="hero-v2-bg" />
-        <div className="hero-particles" aria-hidden="true">
-          <div className="particle particle-1" />
-          <div className="particle particle-2" />
-          <div className="particle particle-3" />
-          <div className="particle particle-4" />
-          <div className="particle particle-5" />
-          <div className="particle particle-6" />
-          <div className="particle particle-7" />
-          <div className="particle particle-8" />
-        </div>
-        <div className="hero-v2-grid-overlay" aria-hidden="true" />
-
-        <div className="container hero-v2-container">
-          <div className="hero-v2-inner">
-            <div className="hero-v2-left">
-              <div className="hero-v2-badge">
-                <span className="hero-v2-badge-dot" aria-hidden="true" />
-                #1 NEET PG &amp; Medical PG Admission Consultancy in India
+      {/* ========== MD/MS DAYLIGHT EDITORIAL HERO ========== */}
+      <section className="mdms-hero-editorial" id="home">
+        <div className="mdms-hero-bg" aria-hidden="true" />
+        <div className="container mdms-hero-container">
+          <div className="mdms-hero-grid">
+            <div className="mdms-hero-left">
+              <div className="hero-bento-badge">
+                <img
+                  src="/images/aspire-logo.png"
+                  alt=""
+                  className="hero-bento-badge-logo"
+                  aria-hidden="true"
+                />
+                <span>#1 NEET PG &amp; Medical PG Admission Consultancy in India</span>
               </div>
 
-              <h1 className="hero-v2-title">
+              <h1 className="mdms-hero-title">
                 MD &middot; MS Admission 2026 &mdash;{' '}
-                <span className="hero-v2-gradient-text">Your Specialisation,</span> Your Career
+                <span className="hero-bento-gradient-text">Your Specialisation,</span> Your Career
                 Legacy
               </h1>
 
-              <p className="hero-v2-desc">
+              <p className="mdms-hero-desc">
                 After MBBS, your PG branch defines your medical identity, clinical mastery, and
-                professional trajectory. <strong>Career Tripod</strong> empowers doctors across
-                India with honest score analysis, closing cutoff insights, and management quota
-                medical admissions.
+                professional trajectory. <strong>Aspire Education Solution</strong> empowers doctors
+                across India with honest score analysis, closing cutoff insights, and management
+                quota medical admissions.
               </p>
 
-              <div className="hero-v2-actions">
-                <Link to="/md-ms-admission#contact-section" className="btn-v2 btn-v2-primary">
-                  <svg
-                    width="20"
-                    height="20"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    aria-hidden="true"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-                    <polyline points="14 2 14 8 20 8" />
-                    <line x1="16" y1="13" x2="8" y2="13" />
-                    <line x1="16" y1="17" x2="8" y2="17" />
-                  </svg>
-                  Book PG Counselling
+              <div className="mdms-hero-actions">
+                <Link to="/md-ms-admission#contact-section" className="btn btn-primary">
+                  Book PG Counselling &rarr;
                 </Link>
               </div>
 
-              <div className="pg-quick-links" aria-label="Quick section links">
+              <div className="mdms-quick-links" aria-label="Quick section links">
                 {mdMsQuickLinks.map((item) => (
                   <Link
                     key={item.id}
                     to={item.href}
-                    className="pg-quick-btn"
+                    className="mdms-quick-pill"
                     onClick={() => handleQuickPillClick(item.filter)}
                   >
                     <span aria-hidden="true">{item.icon}</span> {item.label}
@@ -114,79 +95,64 @@ export function MdMsAdmissionPage() {
               </div>
             </div>
 
-            <div className="hero-v2-right">
-              <div className="hero-v2-visual">
-                <div className="hero-v2-card hero-v2-card-main">
-                  <div className="hero-v2-card-icon pg-hero-card-icon">
-                    <svg
-                      width="32"
-                      height="32"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      aria-hidden="true"
-                    >
-                      <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-                    </svg>
-                  </div>
-                  <div className="hero-v2-card-info">
-                    <span className="hero-v2-card-label">NEET PG 2026 Seats</span>
-                    <span className="hero-v2-card-value">70,000+ Seats</span>
-                  </div>
-                  <div className="hero-v2-card-badge hero-v2-card-badge-green">Open</div>
-                </div>
-
-                <div className="hero-v2-card hero-v2-card-stat hero-v2-card-stat-1">
-                  <div className="hero-v2-card-stat-icon" aria-hidden="true">
-                    &#128300;
-                  </div>
-                  <div>
-                    <span className="hero-v2-card-stat-num">12+</span>
-                    <span className="hero-v2-card-stat-label">Specialisations</span>
-                  </div>
-                </div>
-
-                <div className="hero-v2-card hero-v2-card-stat hero-v2-card-stat-2">
-                  <div className="hero-v2-card-stat-icon" aria-hidden="true">
-                    &#127973;
-                  </div>
-                  <div>
-                    <span className="hero-v2-card-stat-num">200+</span>
-                    <span className="hero-v2-card-stat-label">Medical Colleges</span>
-                  </div>
-                </div>
-
-                <div className="hero-v2-glow-ring" aria-hidden="true" />
-
-                <div className="hero-v2-center-visual">
+            <div className="mdms-hero-right">
+              <HeroFloatingMedical3D variant="md-ms" tone="light" />
+              <div className="mdms-editorial-collage">
+                <div className="mdms-portrait-frame">
                   <img
-                    src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=500"
+                    src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=600"
                     alt="Doctor Specialist"
                     loading="eager"
                   />
+                  <div className="mdms-portrait-caption">
+                    <span>NEET PG 2026</span>
+                    <strong>70,000+ Seats Open</strong>
+                  </div>
+                </div>
+
+                <div className="mdms-side-cards">
+                  <div className="mdms-kpi-card mdms-kpi-card--cobalt">
+                    <span className="mdms-kpi-eyebrow">Live Seat Intake</span>
+                    <strong>70,000+</strong>
+                    <span>MD / MS / DNB Seats Across India</span>
+                  </div>
+                  <div className="mdms-kpi-card mdms-kpi-card--light">
+                    <span className="mdms-kpi-icon" aria-hidden="true">
+                      &#128300;
+                    </span>
+                    <strong>12+</strong>
+                    <span>Core Clinical Specialisations</span>
+                  </div>
+                  <div className="mdms-kpi-card mdms-kpi-card--light">
+                    <span className="mdms-kpi-icon" aria-hidden="true">
+                      &#127973;
+                    </span>
+                    <strong>200+</strong>
+                    <span>Partner Medical Colleges</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="hero-v2-stats-bar">
+          <div className="hero-bento-stats-dock">
             {mdMsHeroStats.map((stat, idx) => (
-              <div key={stat.label} className="hero-v2-stat-group">
-                {idx > 0 ? <div className="hero-v2-stat-divider" /> : null}
-                <div className="hero-v2-stat-item">
-                  <span className="hero-v2-stat-number">
+              <div key={stat.label} className="hero-bento-stat-item">
+                {idx > 0 ? <span className="hero-bento-stat-sep" aria-hidden="true" /> : null}
+                <div className="hero-bento-stat-inner">
+                  <span className="hero-bento-stat-num">
                     <AnimatedCounter target={stat.target} suffix={stat.suffix} />
                   </span>
-                  <span className="hero-v2-stat-label">{stat.label}</span>
+                  <span className="hero-bento-stat-label">{stat.label}</span>
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* ========== SCROLL-ANIMATED 3D MD/MS HIGHLIGHTS ========== */}
+      <Scroll3DParallaxBand variant="md-ms" />
 
       {/* ========== DOCTOR TO DOCTOR INTRO ========== */}
       <section className="section section-alt" id="intro-doc">
@@ -208,7 +174,7 @@ export function MdMsAdmissionPage() {
               <p className="intro-doc-copy">
                 NEET PG rank competition is intense. Government clinical seats, intricate MCC AIQ
                 counselling rules, and state management quota policies create complexity. At{' '}
-                <strong>Career Tripod</strong>, our medical education advisors provide clear,
+                <strong>Aspire Education Solution</strong>, our medical education advisors provide clear,
                 data-driven, and transparent counselling so you land the best possible branch
                 matching your score and clinical goals.
               </p>
@@ -224,7 +190,7 @@ export function MdMsAdmissionPage() {
                     &#9877;
                   </div>
                   <div className="doctor-author-info">
-                    <h5>Career Tripod Medical Advisory Board</h5>
+                    <h5>Aspire Education Solution Medical Advisory Board</h5>
                     <p>Senior Medical Education Counsellors &amp; Admission Strategists</p>
                   </div>
                 </div>
@@ -384,7 +350,7 @@ export function MdMsAdmissionPage() {
           <div className="fees-matrix-card reveal">
             <p className="fees-matrix-intro">
               Postgraduate medical seats are categorized across All India Quota (AIQ 50%), State
-              Quota (50%), Deemed Universities (100%), and Private Management Quota. Career Tripod
+              Quota (50%), Deemed Universities (100%), and Private Management Quota. Aspire Education Solution
               assists qualified candidates across all categories.
             </p>
 
@@ -422,7 +388,7 @@ export function MdMsAdmissionPage() {
 
             <p className="fees-matrix-note">
               *Note: Exact seat distribution, category reservations, and round-wise vacancy matrices
-              are published by respective State DME and MCC authorities. Career Tripod provides
+              are published by respective State DME and MCC authorities. Aspire Education Solution provides
               real-time seat tracking during live counselling rounds.
             </p>
 
@@ -436,7 +402,7 @@ export function MdMsAdmissionPage() {
                   In MCC AIQ and Deemed University PG counselling, security deposits are mandatory
                   during registration. If you are allotted a seat in Round 2 and fail to report,
                   your security deposit is forfeited, and you may be barred from subsequent rounds.
-                  Career Tripod formulates an airtight choice-filling hierarchy to protect your
+                  Aspire Education Solution formulates an airtight choice-filling hierarchy to protect your
                   deposit and maximize seat upgrades.
                 </p>
               </div>
@@ -451,7 +417,7 @@ export function MdMsAdmissionPage() {
           <div className="section-header reveal">
             <span className="section-badge">Our Strategic Roadmap</span>
             <h2>
-              How Career Tripod Guides You &mdash;{' '}
+              How Aspire Education Solution Guides You &mdash;{' '}
               <span className="gradient-text">The 5-Step Timeline</span>
             </h2>
             <p>
@@ -502,7 +468,7 @@ export function MdMsAdmissionPage() {
 
             <div className="mock-test-actions">
               <Link to="/md-ms-admission#contact-section" className="btn btn-gold">
-                Discuss Your Score with Career Tripod &rarr;
+                Discuss Your Score with Aspire Education Solution &rarr;
               </Link>
               <span className="mock-test-hours">
                 Free 1-on-1 score assessment available daily 10 AM &ndash; 7 PM.

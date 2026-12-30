@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom';
+import { AnimatedCounter } from '../components/AnimatedCounter';
+import { AspireIcon } from '../components/AspireIcon';
 import { ContactSection } from '../components/ContactSection';
 import { CtaSection } from '../components/CtaSection';
 import { FaqAccordion } from '../components/FaqAccordion';
+import {
+  HeroFloatingMedical3D,
+  Scroll3DParallaxBand,
+} from '../components/FloatingMedical3D';
 import { NeetPgColleges } from '../components/NeetPgColleges';
-import { PageHero } from '../components/PageHero';
 import { SEO } from '../components/SEO';
 import { TiltCard } from '../components/TiltCard';
 import {
@@ -56,108 +61,124 @@ export function NeetPgPage() {
   return (
     <>
       <SEO
-        title="NEET PG (MD/MS/DNB) Admission & Counselling | Career Tripod"
+        title="NEET PG (MD/MS/DNB) Admission & Counselling | Aspire Education Solution"
         description="Expert NEET PG counselling and admission guidance for MD, MS, DNB, Deemed Universities, Management, and NRI Quota seats in India."
-        canonical="https://careertripod.in/neet-pg"
+        canonical="https://aspireeducationsolution.in/neet-pg"
       />
 
-      {/* ========== NEET PG HERO ========== */}
-      <PageHero
-        variant="pg"
-        breadcrumbLabel="NEET PG (MD/MS/DNB)"
-        badgeText="MD / MS / DNB Postgraduate Medical Admissions"
-        titleStart="Strategic"
-        titleHighlight="NEET PG Counselling"
-        titleEnd="& Seat Guidance"
-        description="End-to-end support for MD, MS, and DNB admissions across 50% AIQ, Deemed Universities, and State Private Medical Colleges—including branch, stipend, and bond analysis."
-        primaryAction={{
-          to: '/neet-pg#contact-section',
-          label: 'Get PG Counselling',
-          icon: (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-              <polyline points="14 2 14 8 20 8" />
-              <line x1="16" y1="13" x2="8" y2="13" />
-              <line x1="16" y1="17" x2="8" y2="17" />
-            </svg>
-          ),
-        }}
-        secondaryAction={{
-          to: '/neet-pg#pg-colleges-section',
-          label: 'Explore 262 PG Colleges',
-          icon: (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 16 16 12 12 8" />
-              <line x1="8" y1="12" x2="16" y2="12" />
-            </svg>
-          ),
-        }}
-        quickLinks={pgQuickLinks}
-        stats={neetPgStats}
-        visual={
-          <div className="hero-showcase-card hero-showcase-card--pg">
-            <div className="hero-showcase-header">
-              <div className="hero-showcase-title-group">
-                <span className="hero-showcase-eyebrow">Postgraduate Seat Intelligence</span>
-                <h2>MD / MS / DNB Pathways</h2>
+      {/* ========== NEET PG ARCHED ROYAL COMMAND HERO ========== */}
+      <section className="pg-hero-arched-wrap" id="home">
+        <div className="container">
+          <div className="pg-hero-arched-banner">
+            <div className="pg-hero-arched-header">
+              <nav className="inner-hero-breadcrumb pg-command-crumb" aria-label="Breadcrumb">
+                <ol>
+                  <li>
+                    <Link to="/">Home</Link>
+                  </li>
+                  <li aria-hidden="true" className="inner-hero-breadcrumb-sep">
+                    /
+                  </li>
+                  <li aria-current="page">NEET PG (MD/MS/DNB)</li>
+                </ol>
+              </nav>
+
+              <div className="inner-hero-badge pg-command-badge">
+                <img
+                  src="/images/aspire-logo.png"
+                  alt=""
+                  className="inner-hero-badge-logo"
+                  aria-hidden="true"
+                />
+                <span>MD / MS / DNB Postgraduate Medical Admissions</span>
               </div>
-              <span className="hero-showcase-status">25+ Branches</span>
-            </div>
 
-            <div className="hero-showcase-chips" aria-label="Featured clinical specializations">
-              {pgFeaturedBranches.map((branch) => (
-                <span key={branch} className="hero-showcase-chip">
-                  {branch}
-                </span>
-              ))}
-            </div>
+              <h1 className="pg-command-title">
+                Data-Backed <span className="pg-command-gradient">NEET PG Advisory</span> &amp;
+                Branch Strategy
+              </h1>
 
-            <div className="hero-showcase-list">
-              {pgIntelligenceRows.map((item) => (
-                <div key={item.title} className="hero-showcase-row">
-                  <div className="hero-showcase-row-body">
-                    <strong>{item.title}</strong>
-                    <span>{item.detail}</span>
-                  </div>
-                  <span className="hero-showcase-tag">{item.tag}</span>
-                </div>
-              ))}
-            </div>
+              <p className="pg-command-desc">
+                Precision counselling for MD, MS, and DNB residencies across 50% AIQ, Deemed
+                Universities, and State Private Medical Colleges&mdash;complete with stipend, OPD,
+                and bond audits.
+              </p>
 
-            <div className="hero-showcase-footer">
-              <div>
-                <span className="hero-showcase-meta-label">Residency Track</span>
-                <strong className="hero-showcase-meta-value">3 Years MD / MS / DNB</strong>
+              <div className="pg-command-actions">
+                <Link to="/neet-pg#contact-section" className="btn btn-gold">
+                  Get PG Counselling &rarr;
+                </Link>
+                <Link to="/neet-pg#pg-colleges-section" className="btn-v2 btn-v2-outline">
+                  Explore 262 PG Colleges
+                </Link>
               </div>
-              <div>
-                <span className="hero-showcase-meta-label">Round Coverage</span>
-                <strong className="hero-showcase-meta-value">Round 1 to Stray Vacancy</strong>
+
+              <div className="pg-command-quicklinks" aria-label="On this page">
+                {pgQuickLinks.map((item) => (
+                  <Link key={item.to} to={item.to} className="inner-hero-quicklink">
+                    {item.label}
+                  </Link>
+                ))}
               </div>
             </div>
           </div>
-        }
-      />
+
+          <div className="pg-command-deck-wrap">
+            <HeroFloatingMedical3D variant="neet-pg" tone="light" />
+            <div className="pg-command-deck pg-command-deck--overlap">
+            <div className="pg-deck-white-card">
+              <span className="pg-deck-white-eyebrow">25+ Clinical Specialties</span>
+              <h3>Top PG Branches</h3>
+              <div className="pg-white-chips">
+                {pgFeaturedBranches.map((branch) => (
+                  <span key={branch} className="pg-white-chip">
+                    {branch}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="pg-deck-white-card pg-deck-white-card--center">
+              <span className="pg-deck-white-eyebrow">Counselling Intelligence</span>
+              <h3>AIQ, Deemed &amp; State Quotas</h3>
+              <div className="pg-white-rows">
+                {pgIntelligenceRows.map((item) => (
+                  <div key={item.title} className="pg-white-row">
+                    <div>
+                      <strong>{item.title}</strong>
+                      <span>{item.detail}</span>
+                    </div>
+                    <span className="pg-white-tag">{item.tag}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="pg-deck-white-card pg-deck-white-card--stats">
+              <span className="pg-deck-white-eyebrow">Residency Overview</span>
+              <h3>262+ PG Medical Centres</h3>
+              <div className="pg-white-stat-grid">
+                {neetPgStats.map((stat) => (
+                  <div key={stat.label} className="pg-white-stat-box">
+                    <strong>
+                      <AnimatedCounter
+                        target={stat.target}
+                        decimals={stat.decimals || 0}
+                        suffix={stat.suffix}
+                      />
+                    </strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== SCROLL-ANIMATED 3D NEET PG HIGHLIGHTS ========== */}
+      <Scroll3DParallaxBand variant="neet-pg" />
 
       {/* ========== PG DEGREE TRACKS ========== */}
       <section className="section" id="pg-tracks-section">
@@ -173,7 +194,7 @@ export function NeetPgPage() {
             {neetPgTracks.map((track) => (
               <TiltCard key={track.title} className="service-card tilt reveal">
                 <div className="service-icon" aria-hidden="true">
-                  {track.icon}
+                  <AspireIcon name={track.icon} size={24} />
                 </div>
                 <h3>{track.title}</h3>
                 <p>{track.description}</p>
@@ -203,7 +224,9 @@ export function NeetPgPage() {
             {neetPgBranches.map((branch) => (
               <div key={branch.title} className="why-card reveal">
                 <div className="why-icon" aria-hidden="true">
-                  <span>{branch.icon}</span>
+                  <span>
+                    <AspireIcon name={branch.icon} size={24} />
+                  </span>
                 </div>
                 <h3>{branch.title}</h3>
                 <p>{branch.description}</p>
@@ -257,7 +280,7 @@ export function NeetPgPage() {
             {neetPgDocuments.map((doc) => (
               <div key={doc.title} className="info-feature-card reveal">
                 <div className="info-feature-icon" aria-hidden="true">
-                  {doc.icon}
+                  <AspireIcon name={doc.icon} size={22} />
                 </div>
                 <div>
                   <h3>{doc.title}</h3>

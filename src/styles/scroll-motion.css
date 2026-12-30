@@ -1,0 +1,1065 @@
+/* ==========================================================================
+   ASPIRE EDUCATION SOLUTION — SCROLL-DRIVEN MOTION SYSTEM
+   Layering rich, continuous scroll-linked animations, parallax depth,
+   kinetic ribbons, and section choreography across every page.
+
+   Built on Modern Web Guidance:
+   - Native CSS Scroll-Driven Animations (scroll() / view()) when supported
+   - Compositor-friendly properties only (transform, translate, scale, opacity, clip-path)
+   - Individual transform props (translate / scale / rotate) so hover & TiltCard compose freely
+   - Full prefers-reduced-motion respect (defaults to crisp static state)
+   ========================================================================== */
+
+:root {
+  --scroll-y: 0;
+  --scroll-progress: 0;
+  --scroll-skew: 0deg;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-spring: cubic-bezier(0.34, 1.36, 0.64, 1);
+}
+
+/* Use clip (never hidden) so sticky headers & view() timelines stay active */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* Prevent accidental horizontal overflow from drifting section orbs */
+main > section {
+  position: relative;
+  overflow-x: clip;
+  scroll-margin-top: 68px;
+}
+
+/* --------------------------------------------------------------------------
+   1. GPU-Accelerated Scroll Progress Bar + Glowing Comet Tip
+   -------------------------------------------------------------------------- */
+.scroll-progress-wrap {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  z-index: 1200;
+  pointer-events: none;
+  background: rgba(8, 67, 156, 0.06);
+}
+
+.scroll-progress.scroll-progress--gpu {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #08439C 0%, #0093C9 48%, #659E26 100%);
+  box-shadow: 0 1px 12px rgba(0, 147, 201, 0.45);
+  will-change: transform;
+}
+
+.scroll-progress-head {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 2px solid #0093C9;
+  box-shadow:
+    0 0 0 4px rgba(0, 147, 201, 0.25),
+    0 0 14px 2px rgba(101, 158, 38, 0.65);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes aspire-grow-progress {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    .scroll-progress.scroll-progress--gpu {
+      animation: aspire-grow-progress auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0% 100%;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. Right-Edge Floating Section Scroll Rail (Desktop)
+   -------------------------------------------------------------------------- */
+.section-scroll-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%) translateX(18px);
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s var(--motion-ease), transform 0.35s var(--motion-ease);
+}
+
+.section-scroll-rail.is-visible {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.section-scroll-rail-track {
+  position: absolute;
+  right: 11px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  border-radius: 99px;
+  background: rgba(8, 67, 156, 0.14);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.section-scroll-rail-fill {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 0%;
+  background: linear-gradient(180deg, #08439C 0%, #0093C9 55%, #659E26 100%);
+  will-change: transform;
+}
+
+.section-scroll-rail-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.section-scroll-rail-list > li {
+  display: flex;
+  justify-content: flex-end;
+  line-height: 0;
+}
+
+.section-scroll-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.section-scroll-rail.is-visible .section-scroll-dot {
+  pointer-events: auto;
+}
+
+.section-scroll-label {
+  position: absolute;
+  right: calc(100% + 10px);
+  top: 50%;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  color: #071D49;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(8, 67, 156, 0.14);
+  box-shadow: 0 6px 18px rgba(7, 29, 73, 0.1);
+  padding: 5px 10px;
+  border-radius: 999px;
+  opacity: 0;
+  transform: translateY(-50%) translateX(8px) scale(0.94);
+  transition: opacity 0.22s var(--motion-ease), transform 0.22s var(--motion-ease);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.section-scroll-dot:hover .section-scroll-label,
+.section-scroll-dot:focus-visible .section-scroll-label {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.section-scroll-pip {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid rgba(8, 67, 156, 0.3);
+  box-shadow: 0 2px 6px rgba(7, 29, 73, 0.12);
+  display: block;
+  transform: scale(0.68);
+  transition:
+    transform 0.28s var(--motion-spring),
+    border-color 0.22s ease,
+    background-color 0.22s ease,
+    box-shadow 0.22s ease;
+}
+
+.section-scroll-dot:hover .section-scroll-pip {
+  transform: scale(0.92);
+  border-color: #0093C9;
+}
+
+.section-scroll-dot.is-active .section-scroll-pip {
+  transform: scale(1.06);
+  background: linear-gradient(135deg, #08439C, #0093C9);
+  border-color: #ffffff;
+  box-shadow:
+    0 0 0 3px rgba(0, 147, 201, 0.25),
+    0 4px 12px rgba(8, 67, 156, 0.35);
+}
+
+@media (max-width: 1240px) {
+  .section-scroll-rail {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Kinetic Scroll-Linked Highlight Ticker Ribbon
+   -------------------------------------------------------------------------- */
+.kinetic-ticker {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(90deg, #051B47 0%, #08439C 48%, #07335A 100%);
+  color: #ffffff;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 15px 0;
+  box-shadow: 0 12px 30px -16px rgba(5, 27, 71, 0.45);
+  z-index: 3;
+}
+
+.kinetic-ticker-parallax {
+  will-change: transform;
+  transform: translate3d(clamp(-260px, calc(var(--scroll-y) * -0.18px), 0px), 0, 0) skewX(var(--scroll-skew));
+  transition: transform 0.12s linear;
+}
+
+.kinetic-ticker-viewport {
+  display: flex;
+  width: max-content;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 6%, #000 94%, transparent 100%);
+}
+
+.kinetic-ticker-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+}
+
+.kinetic-ticker-group {
+  display: flex;
+  align-items: center;
+  gap: 38px;
+  padding-right: 38px;
+  white-space: nowrap;
+}
+
+.kinetic-ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display, 'Plus Jakarta Sans', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.kinetic-ticker-diamond {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #38BDF8, #8EDB42);
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(142, 219, 66, 0.65);
+  flex-shrink: 0;
+}
+
+.kinetic-ticker-toggle {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 4;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(5, 27, 71, 0.86);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+}
+
+.kinetic-ticker-toggle:hover {
+  background: #0093C9;
+  border-color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+@keyframes aspire-ticker-loop {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .kinetic-ticker-track {
+    animation: aspire-ticker-loop 34s linear infinite;
+    will-change: transform;
+  }
+
+  .kinetic-ticker.is-paused .kinetic-ticker-track,
+  .kinetic-ticker:hover .kinetic-ticker-track {
+    animation-play-state: paused;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Ambient Scroll-Driven Depth Orbs Behind Alternating Sections
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: no-preference) {
+  main > section:not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::before,
+  main > section:not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::after {
+    content: '';
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 50%;
+    will-change: transform;
+  }
+
+  main > section:not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section) > .container {
+    position: relative;
+    z-index: 1;
+  }
+
+  main > section:nth-of-type(odd):not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::before {
+    top: -60px;
+    right: -120px;
+    width: 380px;
+    height: 380px;
+    background: radial-gradient(circle, rgba(0, 147, 201, 0.085) 0%, rgba(0, 147, 201, 0.02) 45%, transparent 72%);
+  }
+
+  main > section:nth-of-type(odd):not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::after {
+    bottom: -80px;
+    left: -140px;
+    width: 340px;
+    height: 340px;
+    background: radial-gradient(circle, rgba(101, 158, 38, 0.08) 0%, transparent 72%);
+  }
+
+  main > section:nth-of-type(even):not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::before {
+    top: -40px;
+    left: -120px;
+    width: 360px;
+    height: 360px;
+    background: radial-gradient(circle, rgba(8, 67, 156, 0.075) 0%, transparent 72%);
+  }
+
+  main > section:nth-of-type(even):not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::after {
+    bottom: -70px;
+    right: -110px;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(0, 147, 201, 0.075) 0%, transparent 72%);
+  }
+
+  /* Ensure dark Deemed section orbs remain airy & luminous */
+  .deemed-section::before {
+    background: radial-gradient(circle, rgba(56, 189, 248, 0.16) 0%, transparent 70%) !important;
+  }
+  .deemed-section::after {
+    background: radial-gradient(circle, rgba(130, 194, 54, 0.14) 0%, transparent 70%) !important;
+  }
+
+  /* Subtle continuous ambient parallax driven by scroll-y variable (fallback-friendly) */
+  @keyframes aspire-orb-drift-a {
+    from {
+      transform: translate3d(0, 64px, 0) scale(0.88);
+    }
+    to {
+      transform: translate3d(-28px, -64px, 0) scale(1.12);
+    }
+  }
+
+  @keyframes aspire-orb-drift-b {
+    from {
+      transform: translate3d(0, -56px, 0) scale(1.1);
+    }
+    to {
+      transform: translate3d(32px, 56px, 0) scale(0.86);
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     5. Shrinking Navbar on Scroll (Native scroll() timeline)
+     ------------------------------------------------------------------------ */
+  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
+    @keyframes aspire-nav-shrink {
+      from {
+        height: 76px;
+      }
+      to {
+        height: 64px;
+        box-shadow: 0 10px 32px rgba(7, 29, 73, 0.09);
+      }
+    }
+
+    @keyframes aspire-nav-brand-shrink {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(0.9);
+      }
+    }
+
+    .navbar {
+      animation: aspire-nav-shrink auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 140px;
+    }
+
+    .nav-brand-icon {
+      transform-origin: left center;
+      animation: aspire-nav-brand-shrink auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 140px;
+    }
+
+    /* ----------------------------------------------------------------------
+       6. Hero Parallax Depth Layers (Home, MBBS, NEET PG, MD/MS, About)
+       ---------------------------------------------------------------------- */
+    @keyframes aspire-hero-text-exit {
+      from {
+        translate: 0 0;
+        opacity: 1;
+      }
+      to {
+        translate: 0 -46px;
+        opacity: 0.28;
+      }
+    }
+
+    @keyframes aspire-hero-card-exit {
+      from {
+        translate: 0 0;
+        scale: 1;
+        rotate: 0deg;
+      }
+      to {
+        translate: 0 -64px;
+        scale: 0.94;
+        rotate: -1.4deg;
+      }
+    }
+
+    @keyframes aspire-hero-swoop-drift {
+      from {
+        transform: translate3d(0, 0, 0) scaleY(1);
+      }
+      to {
+        transform: translate3d(-4%, -22px, 0) scaleY(1.22);
+      }
+    }
+
+    @keyframes aspire-hero-dots-drift {
+      from {
+        transform: translate3d(0, 0, 0);
+      }
+      to {
+        transform: translate3d(0, 90px, 0);
+      }
+    }
+
+    @keyframes aspire-hero-dock-glide {
+      from {
+        translate: 0 0;
+        scale: 1;
+      }
+      to {
+        translate: 0 -24px;
+        scale: 0.985;
+      }
+    }
+
+    .hero-bento,
+    .mbbs-hero-unique,
+    .about-hero-heritage,
+    .pg-hero-arched-wrap,
+    .mdms-hero-editorial {
+      view-timeline: --aspire-hero block;
+    }
+
+    .hero-bento-left,
+    .mbbs-hero-left,
+    .about-heritage-left,
+    .mdms-hero-left,
+    .pg-hero-arched-header {
+      animation: aspire-hero-text-exit auto linear both;
+      animation-timeline: --aspire-hero;
+      animation-range: exit 0% exit 90%;
+    }
+
+    .hero-bento-right,
+    .mbbs-white-showcase,
+    .about-heritage-white-card,
+    .mdms-hero-right {
+      animation: aspire-hero-card-exit auto linear both;
+      animation-timeline: --aspire-hero;
+      animation-range: exit 0% exit 95%;
+    }
+
+    .hero-bento-dots,
+    .mbbs-hero-pattern {
+      animation: aspire-hero-dots-drift auto linear both;
+      animation-timeline: --aspire-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-logo-swoop {
+      animation: aspire-hero-swoop-drift auto linear both;
+      animation-timeline: --aspire-hero;
+      animation-range: exit 0% exit 100%;
+    }
+
+    .hero-bento-stats-dock,
+    .about-heritage-stats {
+      animation: aspire-hero-dock-glide auto linear both;
+      animation-timeline: --aspire-hero;
+      animation-range: exit 0% exit 80%;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     7. Continuous View-Timeline Motion Across Every Section
+     ------------------------------------------------------------------------ */
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    @keyframes aspire-rise-in {
+      from {
+        opacity: 0.01;
+        translate: 0 42px;
+        scale: 0.96;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes aspire-slide-from-left {
+      from {
+        opacity: 0.01;
+        translate: -52px 12px;
+        scale: 0.97;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes aspire-slide-from-right {
+      from {
+        opacity: 0.01;
+        translate: 52px 12px;
+        scale: 0.97;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes aspire-clip-heading {
+      from {
+        opacity: 0.01;
+        translate: 0 28px;
+        clip-path: inset(0 0 100% 0);
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        clip-path: inset(0 0 0% 0);
+      }
+    }
+
+    @keyframes aspire-badge-pop {
+      from {
+        opacity: 0.01;
+        translate: 0 18px;
+        scale: 0.84;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes aspire-underline-draw {
+      from {
+        transform: scaleX(0);
+        opacity: 0;
+      }
+      to {
+        transform: scaleX(1);
+        opacity: 1;
+      }
+    }
+
+    @keyframes aspire-card-cascade {
+      from {
+        opacity: 0.01;
+        translate: 0 48px;
+        scale: 0.93;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+      }
+    }
+
+    @keyframes aspire-img-parallax {
+      from {
+        transform: scale(1.12) translateY(-18px);
+      }
+      to {
+        transform: scale(1.02) translateY(18px);
+      }
+    }
+
+    @keyframes aspire-badge-float-parallax {
+      from {
+        translate: 0 8px;
+        rotate: -3deg;
+      }
+      to {
+        translate: 0 -26px;
+        rotate: 2deg;
+      }
+    }
+
+    @keyframes aspire-bar-fill {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+
+    @keyframes aspire-emblem-bloom {
+      from {
+        scale: 0.72;
+        rotate: -18deg;
+        opacity: 0.35;
+      }
+      to {
+        scale: 1;
+        rotate: 0deg;
+        opacity: 1;
+      }
+    }
+
+    /* Ambient orbs drift continuously with their section's scroll progress */
+    main > section:not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::before {
+      animation: aspire-orb-drift-a auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    main > section:not(.hero-bento):not(.mbbs-hero-unique):not(.about-hero-heritage):not(.pg-hero-arched-wrap):not(.mdms-hero-editorial):not(.cta-section)::after {
+      animation: aspire-orb-drift-b auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Section Headers — dramatic wipe, pop & animated underline */
+    .section-header {
+      position: relative;
+    }
+
+    .section-header::after {
+      content: '';
+      display: block;
+      width: 68px;
+      height: 3.5px;
+      margin: 18px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, #08439C 0%, #0093C9 52%, #659E26 100%);
+      transform-origin: center;
+      animation: aspire-underline-draw auto linear both;
+      animation-timeline: view();
+      animation-range: entry 12% cover 36%;
+    }
+
+    .section-header .section-badge {
+      animation: aspire-badge-pop auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    .section-header h2 {
+      animation: aspire-clip-heading auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 4% cover 30%;
+    }
+
+    .section-header p {
+      animation: aspire-rise-in auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 34%;
+    }
+
+    /* Override static .reveal opacity/transition cleanly when native view() drives it */
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+
+    .reveal:not(.section-header):not(.faq-item) {
+      animation: aspire-rise-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+
+    .reveal-left {
+      animation: aspire-slide-from-left auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .reveal-right {
+      animation: aspire-slide-from-right auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+
+    .reveal-scale {
+      animation: aspire-card-cascade auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    /* Card Cascade Choreography across all sections — staggered via animation-range! */
+    .program-card,
+    .service-card,
+    .why-card,
+    .value-card,
+    .info-feature-card,
+    .featured-mbbs-card,
+    .featured-pg-card,
+    .predictor-college-card,
+    .degree-card,
+    .roadmap-mini-card,
+    .legal-card,
+    .pg-college-card,
+    .mock-test-card-v2 {
+      will-change: translate, scale, opacity;
+      animation: aspire-card-cascade auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+
+    .stagger > *:nth-child(2n) {
+      animation-range: entry 4% cover 32%;
+    }
+
+    .stagger > *:nth-child(3n) {
+      animation-range: entry 8% cover 36%;
+    }
+
+    .stagger > *:nth-child(4n) {
+      animation-range: entry 11% cover 39%;
+    }
+
+    /* FAQ items glide in smoothly from slightly left/below */
+    .faq-item {
+      animation: aspire-rise-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    /* Continuous Image Parallax Inside Clipped Frames */
+    .about-image-wrapper,
+    .about-page-img,
+    .featured-mbbs-media,
+    .aspire-stage-photo,
+    .mbbs-mosaic-campus,
+    .mdms-portrait-frame,
+    .d-img-box {
+      overflow: hidden;
+    }
+
+    .about-image-wrapper img,
+    .about-page-img img,
+    .featured-mbbs-media img,
+    .mbbs-mosaic-campus img,
+    .mdms-portrait-frame img {
+      will-change: transform;
+      animation: aspire-img-parallax auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    .aspire-stage-photo img {
+      will-change: transform;
+      animation: aspire-img-parallax auto linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 760px;
+    }
+
+    /* Floating Experience Badge moves at different rate than photo */
+    .about-image-wrapper .experience-badge {
+      will-change: translate, rotate;
+      animation: aspire-badge-float-parallax auto linear both;
+      animation-timeline: view();
+      animation-range: cover 0% cover 100%;
+    }
+
+    /* Reviews Rating Bars animate smoothly as you scroll into Testimonials */
+    .reviews-bar-fill {
+      transform-origin: 0 50%;
+      animation: aspire-bar-fill auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 10% cover 42%;
+    }
+
+    /* CTA Section Emblem Blooms & Rotates In */
+    .cta-brand-emblem {
+      will-change: scale, rotate, opacity;
+      animation: aspire-emblem-bloom auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 38%;
+    }
+
+    .cta-content h2 {
+      animation: aspire-clip-heading auto var(--motion-ease) both;
+      animation-timeline: view();
+      animation-range: entry 5% cover 34%;
+    }
+
+    /* Footer Columns Cascade Smoothly */
+    .footer-grid > * {
+      animation: aspire-rise-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    .footer-grid > *:nth-child(2) {
+      animation-range: entry 4% cover 28%;
+    }
+    .footer-grid > *:nth-child(3) {
+      animation-range: entry 8% cover 32%;
+    }
+    .footer-grid > *:nth-child(4) {
+      animation-range: entry 12% cover 36%;
+    }
+    .footer-grid > *:nth-child(5) {
+      animation-range: entry 16% cover 40%;
+    }
+
+    /* Contact Cards & Form glide in from opposite sides */
+    .contact-form-card {
+      animation: aspire-slide-from-right auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .contact-office-head-card,
+    .contact-info-card {
+      animation: aspire-slide-from-left auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+    .contact-info-link-card {
+      animation: aspire-rise-in auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+
+    /* Roadmap spotlight gently scales into focus */
+    .roadmap-stepper {
+      animation: aspire-card-cascade auto linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 28%;
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     8. Subtle Living Motion for Hero Accents (Gentle & Non-Jittery)
+     ------------------------------------------------------------------------ */
+  @keyframes aspire-live-pulse {
+    0%, 100% {
+      transform: scale(1);
+      box-shadow: 0 0 0 0 rgba(101, 158, 38, 0.55);
+    }
+    50% {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 7px rgba(101, 158, 38, 0);
+    }
+  }
+
+  @keyframes aspire-float-soft {
+    0%, 100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -8px, 0);
+    }
+  }
+
+  .bento-live-dot {
+    animation: aspire-live-pulse 2.2s ease-in-out infinite;
+  }
+
+  .bento-aspire-seal {
+    animation: aspire-float-soft 4.8s ease-in-out infinite;
+  }
+
+  /* Scroll-reactive shine sweep on hero gradient text */
+  .hero-bento-gradient-text.luxury-serif-accent,
+  .section-header h2 .gradient-text {
+    background-size: 220% 100%;
+    background-position: calc(var(--scroll-progress) * 100%) 50%;
+  }
+
+  /* Subtle continuous lift for `.about-image-wrapper` & `.section-scroll-rail` */
+  .hero-bento-stat-item {
+    transition: transform 0.25s var(--motion-ease);
+  }
+  .hero-bento-stat-item:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Extra scroll-linked card lift shimmer border on hover */
+  .program-card,
+  .service-card,
+  .why-card,
+  .value-card,
+  .featured-mbbs-card,
+  .featured-pg-card,
+  .predictor-college-card {
+    position: relative;
+  }
+
+  /* Graceful Fallback for browsers without native view-timeline support */
+  @supports not ((animation-timeline: view()) and (animation-range: entry)) {
+    .reveal,
+    .reveal-left,
+    .reveal-right,
+    .reveal-scale {
+      transition:
+        opacity 0.72s var(--motion-ease),
+        transform 0.72s var(--motion-ease);
+    }
+
+    .stagger > * {
+      transition-delay: calc(var(--stagger-idx, 0) * 80ms);
+    }
+
+    .about-image-wrapper img,
+    .about-page-img img {
+      transform: scale(1.06) translate3d(0, calc((var(--section-p, 0.5) - 0.5) * 32px), 0);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   9. Strict Reduced Motion Guarantee
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress.scroll-progress--gpu {
+    animation: none !important;
+  }
+  .scroll-progress-head,
+  .section-scroll-rail-fill {
+    transition: none !important;
+  }
+  .kinetic-ticker-parallax {
+    transform: none !important;
+  }
+  .kinetic-ticker-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .section-scroll-rail {
+    transition: none !important;
+  }
+  .bento-live-dot,
+  .bento-aspire-seal {
+    animation: none !important;
+  }
+  .reveal,
+  .reveal-left,
+  .reveal-right,
+  .reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    animation: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Subtle Responsive Tuning for Mobile
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .kinetic-ticker {
+    padding: 12px 0;
+  }
+  .kinetic-ticker-group {
+    gap: 24px;
+    padding-right: 24px;
+  }
+  .kinetic-ticker-item {
+    font-size: 0.78rem;
+  }
+  .kinetic-ticker-parallax {
+    transform: translate3d(clamp(-90px, calc(var(--scroll-y) * -0.06px), 0px), 0, 0);
+  }
+}

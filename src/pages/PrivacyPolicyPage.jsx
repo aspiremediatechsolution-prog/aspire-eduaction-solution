@@ -1,6 +1,9 @@
 import { Link } from 'react-router-dom';
 import { CtaSection } from '../components/CtaSection';
-import { PageHero } from '../components/PageHero';
+import {
+  HeroFloatingMedical3D,
+  Scroll3DParallaxBand,
+} from '../components/FloatingMedical3D';
 import { SEO } from '../components/SEO';
 import { useScrollReveal } from '../hooks/useScrollReveal';
 
@@ -26,7 +29,7 @@ const policySections = [
     number: '01',
     title: 'Overview & Commitment',
     paragraphs: [
-      'Career Tripod ("we", "our", or "us") respects your privacy and is committed to protecting the personal and academic information you share when exploring MBBS and NEET PG (MD/MS/DNB) admission guidance on careertripod.in.',
+      'Aspire Education Solution ("we", "our", or "us") respects your privacy and is committed to protecting the personal and academic information you share when exploring MBBS and NEET PG (MD/MS/DNB) admission guidance on aspireeducationsolution.in.',
       'This Privacy Policy explains what information we collect through our website and counselling enquiry forms, how we use it to assist your medical admission journey, and the choices you have regarding your data.',
     ],
   },
@@ -41,7 +44,7 @@ const policySections = [
       'Contact Details: Full name, 10-digit mobile number, city, and home state.',
       'Academic & Exam Details: Program preference (MBBS or NEET PG), NEET UG score (0–720) or NEET PG score/rank.',
       'Counselling Preferences: Preferred annual/course budget bracket and target quota options (Merit, Deemed, Management, or NRI/Sponsored).',
-      'Direct Communications: Information you voluntarily share when calling +91 91150 30555, emailing info@careertripod.in, or messaging our counselling desk on WhatsApp.',
+      'Direct Communications: Information you voluntarily share when calling +91 91150 30555, emailing info@aspireeducationsolution.in, or messaging our counselling desk on WhatsApp.',
     ],
   },
   {
@@ -64,7 +67,7 @@ const policySections = [
     title: 'Enquiry Forms, WhatsApp & Third-Party Services',
     paragraphs: [
       'When you submit the counselling form on any page or in our welcome enquiry dialog, the details you entered are formatted into a direct WhatsApp message to our official counselling number (+91 91150 30555) so you can review and send your enquiry directly.',
-      'Our website also includes embedded Google Maps directions for our Navi Mumbai head office and links to our Google Business Profile. Interactions with WhatsApp, Google Maps, or external university portals are governed by their respective privacy policies.',
+      'Interactions with WhatsApp or external university portals are governed by their respective privacy policies.',
     ],
   },
   {
@@ -90,7 +93,7 @@ const policySections = [
     number: '07',
     title: 'Your Rights & Grievance Contact',
     paragraphs: [
-      'You have the right to review, update, or request deletion of the personal details you have shared with Career Tripod, or opt out of counselling follow-ups at any time.',
+      'You have the right to review, update, or request deletion of the personal details you have shared with Aspire Education Solution, or opt out of counselling follow-ups at any time.',
       'To exercise these rights or ask any privacy-related questions, reach out to our office using the details below:',
     ],
   },
@@ -102,62 +105,85 @@ export function PrivacyPolicyPage() {
   return (
     <>
       <SEO
-        title="Privacy Policy | Career Tripod"
-        description="Read Career Tripod's Privacy Policy covering how student NEET UG & NEET PG counselling enquiries, contact details, and preferences are handled transparently."
-        canonical="https://careertripod.in/privacy-policy"
+        title="Privacy Policy | Aspire Education Solution"
+        description="Read Aspire Education Solution's Privacy Policy covering how student NEET UG & NEET PG counselling enquiries, contact details, and preferences are handled transparently."
+        canonical="https://aspireeducationsolution.in/privacy-policy"
       />
 
-      {/* ========== PRIVACY POLICY HERO ========== */}
-      <PageHero
-        variant="about"
-        breadcrumbLabel="Privacy Policy"
-        badgeText={`Updated ${LAST_UPDATED} · Student Data Protection`}
-        titleStart="Privacy and"
-        titleHighlight="Policy"
-        description="Transparency is at the heart of Career Tripod. Here is a clear breakdown of what admission details we collect, how your enquiry is handled, and how we protect your information."
-        primaryAction={{
-          to: '/#contact-section',
-          label: 'Contact Counselling Desk',
-          icon: (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-            </svg>
-          ),
-        }}
-        secondaryAction={{
-          to: '/about',
-          label: 'About Career Tripod',
-          icon: (
-            <svg
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="10" />
-              <line x1="12" y1="16" x2="12" y2="12" />
-              <line x1="12" y1="8" x2="12.01" y2="8" />
-            </svg>
-          ),
-        }}
-        quickLinks={policyQuickLinks}
-        stats={policyStats}
-      />
+      {/* ========== LEGAL DOCUMENT MASTHEAD HERO ========== */}
+      <section className="legal-hero-masthead" id="home">
+        <div className="container">
+          <div className="legal-masthead-card">
+            <HeroFloatingMedical3D variant="privacy" tone="light" />
+            <div className="legal-masthead-top">
+              <div>
+                <nav className="legal-masthead-crumb" aria-label="Breadcrumb">
+                  <ol>
+                    <li>
+                      <Link to="/">Home</Link>
+                    </li>
+                    <li aria-hidden="true">/</li>
+                    <li aria-current="page">Privacy Policy</li>
+                  </ol>
+                </nav>
+
+                <div className="legal-masthead-badge">
+                  <img
+                    src="/images/aspire-logo.png"
+                    alt=""
+                    className="hero-bento-badge-logo"
+                    aria-hidden="true"
+                  />
+                  <span>Updated {LAST_UPDATED} &middot; Student Data Protection</span>
+                </div>
+
+                <h1 className="legal-masthead-title">
+                  Privacy and <span className="hero-bento-gradient-text">Policy</span>
+                </h1>
+
+                <p className="legal-masthead-desc">
+                  Transparency is at the heart of Aspire Education Solution. Here is a clear
+                  breakdown of what admission details we collect, how your enquiry is handled, and
+                  how we protect your information.
+                </p>
+
+                <div className="legal-masthead-actions">
+                  <Link to="/#contact-section" className="btn btn-primary">
+                    Contact Counselling Desk &rarr;
+                  </Link>
+                  <Link to="/about" className="btn hero-bento-secondary-btn">
+                    About Aspire Education Solution
+                  </Link>
+                </div>
+              </div>
+
+              <div className="legal-masthead-stats" aria-label="Privacy commitments">
+                {policyStats.map((stat) => (
+                  <div key={stat.label} className="legal-masthead-stat">
+                    <strong>
+                      {stat.target}
+                      {stat.suffix}
+                    </strong>
+                    <span>{stat.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="legal-masthead-quicklinks" aria-label="Jump to policy section">
+              <span className="legal-masthead-jump-label">Sections:</span>
+              {policyQuickLinks.map((item) => (
+                <Link key={item.to} to={item.to} className="legal-masthead-jump-pill">
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ========== SCROLL-ANIMATED 3D PRIVACY HIGHLIGHTS ========== */}
+      <Scroll3DParallaxBand variant="privacy" />
 
       {/* ========== PRIVACY POLICY CONTENT ========== */}
       <section className="section section-alt legal-section" id="policy-details">
@@ -183,8 +209,8 @@ export function PrivacyPolicyPage() {
                 <div className="legal-toc-help">
                   <strong>Need data removal?</strong>
                   <p>Write to us anytime and our team will assist within 48 business hours.</p>
-                  <a href="mailto:info@careertripod.in" className="legal-toc-email">
-                    info@careertripod.in
+                  <a href="mailto:info@aspireeducationsolution.in" className="legal-toc-email">
+                    info@aspireeducationsolution.in
                   </a>
                 </div>
               </div>
@@ -215,16 +241,16 @@ export function PrivacyPolicyPage() {
                   {sec.id === 'your-rights' ? (
                     <div className="legal-contact-box">
                       <div>
-                        <span className="legal-contact-label">Head Office</span>
-                        <strong>Career Tripod</strong>
+                        <span className="legal-contact-label">Delhi Office (Head Office)</span>
+                        <strong>Aspire Education Solution</strong>
                         <p>
-                          Unit No. 30, The Great Eastern Galleria, Sector 4, Nerul, Navi Mumbai,
-                          Maharashtra &ndash; 400706
+                          Gate No-5, Metro Station, A- 1504, 15th Floor Statesman House Barakhamba
+                          Road, Connaught place, Barakhamba, New Delhi, Delhi 110001
                         </p>
                       </div>
                       <div className="legal-contact-links">
-                        <a href="mailto:info@careertripod.in">
-                          <span aria-hidden="true">&#9993;</span> info@careertripod.in
+                        <a href="mailto:info@aspireeducationsolution.in">
+                          <span aria-hidden="true">&#9993;</span> info@aspireeducationsolution.in
                         </a>
                         <a href="tel:+919115030555">
                           <span aria-hidden="true">&#128222;</span> +91 91150 30555

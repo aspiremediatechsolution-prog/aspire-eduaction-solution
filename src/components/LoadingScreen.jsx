@@ -35,9 +35,9 @@ export function LoadingScreen() {
   return (
     <div className={`loading-screen${hidden ? ' hidden' : ''}`} aria-hidden="true">
       <div className="loader">
-        <video className="loader-video" autoPlay loop muted playsInline>
-          <source src="/images/loader.webm" type="video/webm" />
-        </video>
+        <div className="loader-emblem">
+          <img src="/images/aspire-logo.png" alt="" className="loader-logo" />
+        </div>
       </div>
     </div>
   );

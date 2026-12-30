@@ -258,7 +258,6 @@ export function AboutPage() {
         primaryIcon=""
         secondaryLabel="Contact Us"
         secondaryIcon=""
-        showWhatsapp={false}
       />
     </>
   );

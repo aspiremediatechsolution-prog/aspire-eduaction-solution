@@ -179,16 +179,8 @@ export function CollegePredictorSection() {
     };
   }, [annualTuition, preset, includeHostel, includeDeposit]);
 
-  const handleSendPredictorWhatsApp = () => {
-    const names = predictedColleges.map((c, i) => `${i + 1}. ${c.name}`).join('%0A');
-    const msg =
-      `*Aspire Smart Predictor Result*%0A%0A` +
-      `*Track:* ${track}%0A` +
-      `*NEET Score:* ${score}%0A` +
-      `*Quota:* ${quota.toUpperCase()}%0A` +
-      `*Region:* ${region}%0A%0A` +
-      `*Top Matched Colleges:*%0A${names}%0A%0APlease share exact cutoffs and fees.`;
-    window.open(`https://wa.me/919115030555?text=${msg}`, '_blank', 'noopener,noreferrer');
+  const handleRequestCutoff = () => {
+    openEnquiryModal({ program: track });
   };
 
   return (
@@ -335,10 +327,10 @@ export function CollegePredictorSection() {
               <div className="predictor-controls-actions">
                 <button
                   type="button"
-                  className="btn btn-whatsapp predictor-wa-btn"
-                  onClick={handleSendPredictorWhatsApp}
+                  className="btn btn-primary predictor-wa-btn"
+                  onClick={handleRequestCutoff}
                 >
-                  <AspireIcon name="message" size={17} /> Get Full Cutoff PDF on WhatsApp
+                  Request Full Cutoff List &rarr;
                 </button>
               </div>
             </div>

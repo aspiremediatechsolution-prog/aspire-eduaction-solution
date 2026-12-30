@@ -1,50 +1,23 @@
 import { useRef, useState } from 'react';
-import { budgetOptions, indianStates } from '../data/siteData';
 import { AspireIcon } from './AspireIcon';
+
+const COURSE_OPTIONS = ['MBBS', 'NEET PG (MD / MS)', 'B.Tech', 'MBA / PGDM'];
 
 const initialValues = {
   name: '',
   phone: '',
-  neetScore: '',
-  budget: '',
-  state: '',
-  city: '',
+  course: 'MBBS',
 };
 
-const initialInteracted = {
-  name: false,
-  phone: false,
-  neetScore: false,
-  budget: false,
-  state: false,
-  city: false,
-};
-
-function validateField(field, value, programType) {
+function validateField(field, value) {
   const trimmed = String(value).trim();
   switch (field) {
     case 'name':
-      return trimmed.length < 2 ? 'Please enter a valid name' : '';
+      return trimmed.length < 2 ? 'Please enter your name' : '';
     case 'phone':
-      return !/^[0-9]{10}$/.test(trimmed) ? 'Enter valid 10-digit number' : '';
-    case 'neetScore': {
-      if (programType === 'NEET PG') {
-        if (trimmed === '') return 'Please enter your NEET PG score or rank';
-        return '';
-      }
-      if (trimmed === '') return 'Please enter valid NEET score (0-720)';
-      const score = Number(trimmed);
-      if (Number.isNaN(score) || score < 0 || score > 720) {
-        return 'Please enter valid NEET score (0-720)';
-      }
-      return '';
-    }
-    case 'budget':
-      return !trimmed ? 'Please select budget' : '';
-    case 'state':
-      return !trimmed ? 'Please select state' : '';
-    case 'city':
-      return trimmed.length < 2 ? 'Please enter your city' : '';
+      return !/^[0-9]{10}$/.test(trimmed) ? 'Enter a valid 10-digit number' : '';
+    case 'course':
+      return !trimmed ? 'Please select a course' : '';
     default:
       return '';
   }
@@ -52,55 +25,40 @@ function validateField(field, value, programType) {
 
 export function ContactSection({
   programType = 'MBBS',
-  subtitle = 'Reach out for free counselling and admission guidance',
-  formTitle = 'Send Us a Message',
+  subtitle = 'Share a few quick details and our team will get back to you',
+  formTitle = 'Quick Enquiry Form',
 }) {
-  const [values, setValues] = useState(initialValues);
-  const [interacted, setInteracted] = useState(initialInteracted);
+  const defaultCourse = programType === 'NEET PG' ? 'NEET PG (MD / MS)' : 'MBBS';
+  const [values, setValues] = useState({ ...initialValues, course: defaultCourse });
   const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
   const [statusMessage, setStatusMessage] = useState('');
   const fieldRefs = useRef({});
-
-  const isPg = programType === 'NEET PG';
 
   const handleChange = (event) => {
     const { name, value } = event.target;
     setValues((prev) => ({ ...prev, [name]: value }));
-
+    if (submitted) setSubmitted(false);
     if (errors[name]) {
-      const nextErr = validateField(name, value, programType);
-      setErrors((prev) => ({ ...prev, [name]: nextErr }));
-    }
-  };
-
-  const handleSelectChange = (event) => {
-    const { name, value } = event.target;
-    setValues((prev) => ({ ...prev, [name]: value }));
-    setInteracted((prev) => ({ ...prev, [name]: true }));
-    if (errors[name] || interacted[name]) {
-      setErrors((prev) => ({ ...prev, [name]: validateField(name, value, programType) }));
+      setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
     }
   };
 
   const handleBlur = (event) => {
     const { name, value } = event.target;
-    if (!value.trim() && !interacted[name] && !errors[name]) {
-      setInteracted((prev) => ({ ...prev, [name]: true }));
-      return;
-    }
-    setInteracted((prev) => ({ ...prev, [name]: true }));
-    setErrors((prev) => ({ ...prev, [name]: validateField(name, value, programType) }));
+    if (!value.trim() && !errors[name]) return;
+    setErrors((prev) => ({ ...prev, [name]: validateField(name, value) }));
   };
 
   const handleSubmit = (event) => {
     event.preventDefault();
 
-    const orderedFields = ['name', 'phone', 'neetScore', 'budget', 'state', 'city'];
+    const orderedFields = ['name', 'phone', 'course'];
     const nextErrors = {};
     let firstInvalidField = null;
 
     for (const field of orderedFields) {
-      const message = validateField(field, values[field], programType);
+      const message = validateField(field, values[field]);
       if (message) {
         nextErrors[field] = message;
         if (!firstInvalidField) firstInvalidField = field;
@@ -108,52 +66,16 @@ export function ContactSection({
     }
 
     setErrors(nextErrors);
-    setInteracted({
-      name: true,
-      phone: true,
-      neetScore: true,
-      budget: true,
-      state: true,
-      city: true,
-    });
 
     if (firstInvalidField) {
-      setStatusMessage('Please fix the highlighted fields in the contact form.');
+      setStatusMessage('Please fix the highlighted fields before submitting.');
       fieldRefs.current[firstInvalidField]?.focus();
       return;
     }
 
-    const heading = isPg ? '*NEET PG Admission Enquiry*' : '*MBBS Admission Enquiry*';
-    const scoreLabel = isPg ? '*NEET PG Score / Rank:* ' : '*NEET Score:* ';
-    const closingLine = isPg
-      ? 'Please guide me for NEET PG (MD/MS/DNB) admission.'
-      : 'Please guide me for MBBS admission.';
-
-    const msg =
-      heading +
-      '%0A%0A' +
-      '*Name:* ' +
-      encodeURIComponent(values.name.trim()) +
-      '%0A' +
-      '*Mobile:* ' +
-      encodeURIComponent(values.phone.trim()) +
-      '%0A' +
-      scoreLabel +
-      encodeURIComponent(values.neetScore.trim()) +
-      '%0A' +
-      '*Budget:* ' +
-      encodeURIComponent(values.budget) +
-      '%0A' +
-      '*State:* ' +
-      encodeURIComponent(values.state) +
-      '%0A' +
-      '*City:* ' +
-      encodeURIComponent(values.city.trim()) +
-      '%0A%0A' +
-      encodeURIComponent(closingLine);
-
-    setStatusMessage('Opening WhatsApp with your admission enquiry.');
-    window.open(`https://wa.me/919115030555?text=${msg}`, '_blank', 'noopener,noreferrer');
+    setSubmitted(true);
+    setStatusMessage('Thank you! Your enquiry has been received.');
+    setValues({ ...initialValues, course: defaultCourse });
   };
 
   return (
@@ -173,206 +95,111 @@ export function ContactSection({
               {formTitle}
             </h3>
 
+            {submitted ? (
+              <div className="enquiry-success-box" role="status">
+                <span className="enquiry-success-icon" aria-hidden="true">
+                  &#10004;
+                </span>
+                <div>
+                  <strong>Enquiry Received!</strong>
+                  <p>Thank you for reaching out. Our counselling team will connect with you shortly.</p>
+                </div>
+              </div>
+            ) : null}
+
             <form
               id="contactForm"
               aria-labelledby="contact-form-heading"
               onSubmit={handleSubmit}
               noValidate
             >
-              <div className="contact-form-row">
-                <div className="form-group contact-form-group">
-                  <label htmlFor="name" className="contact-form-label">
-                    Full Name <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    ref={(el) => {
-                      fieldRefs.current.name = el;
-                    }}
-                    type="text"
-                    id="name"
-                    name="name"
-                    placeholder="Enter your name"
-                    autoComplete="name"
-                    required
-                    value={values.name}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    aria-invalid={errors.name ? 'true' : 'false'}
-                    aria-describedby={errors.name ? 'name-error' : undefined}
-                    className={`contact-form-control${errors.name ? ' error' : ''}`}
-                  />
-                  {errors.name ? (
-                    <span id="name-error" className="form-error contact-form-error">
-                      {errors.name}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="form-group contact-form-group">
-                  <label htmlFor="phone" className="contact-form-label">
-                    Mobile Number <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    ref={(el) => {
-                      fieldRefs.current.phone = el;
-                    }}
-                    type="tel"
-                    id="phone"
-                    name="phone"
-                    inputMode="numeric"
-                    placeholder="10-digit mobile number"
-                    autoComplete="tel"
-                    required
-                    value={values.phone}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    aria-invalid={errors.phone ? 'true' : 'false'}
-                    aria-describedby={errors.phone ? 'phone-error' : undefined}
-                    className={`contact-form-control${errors.phone ? ' error' : ''}`}
-                  />
-                  {errors.phone ? (
-                    <span id="phone-error" className="form-error contact-form-error">
-                      {errors.phone}
-                    </span>
-                  ) : null}
-                </div>
+              <div className="form-group contact-form-group">
+                <label htmlFor="name" className="contact-form-label">
+                  Full Name <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  ref={(el) => {
+                    fieldRefs.current.name = el;
+                  }}
+                  type="text"
+                  id="name"
+                  name="name"
+                  placeholder="Enter your name"
+                  autoComplete="name"
+                  required
+                  value={values.name}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={errors.name ? 'true' : 'false'}
+                  aria-describedby={errors.name ? 'name-error' : undefined}
+                  className={`contact-form-control${errors.name ? ' error' : ''}`}
+                />
+                {errors.name ? (
+                  <span id="name-error" className="form-error contact-form-error">
+                    {errors.name}
+                  </span>
+                ) : null}
               </div>
 
-              <div className="contact-form-row">
-                <div className="form-group contact-form-group">
-                  <label htmlFor="neetScore" className="contact-form-label">
-                    {isPg ? 'NEET PG Score / Rank' : 'NEET Score'}{' '}
-                    <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    ref={(el) => {
-                      fieldRefs.current.neetScore = el;
-                    }}
-                    type={isPg ? 'text' : 'number'}
-                    id="neetScore"
-                    name="neetScore"
-                    inputMode={isPg ? 'text' : 'numeric'}
-                    placeholder={isPg ? 'e.g. 520 or Rank 14500' : 'e.g. 550'}
-                    min={isPg ? undefined : '0'}
-                    max={isPg ? undefined : '720'}
-                    required
-                    value={values.neetScore}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    aria-invalid={errors.neetScore ? 'true' : 'false'}
-                    aria-describedby={errors.neetScore ? 'neetScore-error' : undefined}
-                    className={`contact-form-control${errors.neetScore ? ' error' : ''}`}
-                  />
-                  {errors.neetScore ? (
-                    <span id="neetScore-error" className="form-error contact-form-error">
-                      {errors.neetScore}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="form-group contact-form-group">
-                  <label htmlFor="budget" className="contact-form-label">
-                    Budget <span aria-hidden="true">*</span>
-                  </label>
-                  <select
-                    ref={(el) => {
-                      fieldRefs.current.budget = el;
-                    }}
-                    id="budget"
-                    name="budget"
-                    required
-                    value={values.budget}
-                    onChange={handleSelectChange}
-                    onBlur={handleBlur}
-                    aria-invalid={errors.budget ? 'true' : 'false'}
-                    aria-describedby={errors.budget ? 'budget-error' : undefined}
-                    className={`contact-form-control${errors.budget ? ' error' : ''}`}
-                  >
-                    <option value="">Select Budget</option>
-                    {budgetOptions.map((option) => (
-                      <option key={option} value={option}>
-                        {option}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.budget ? (
-                    <span id="budget-error" className="form-error contact-form-error">
-                      {errors.budget}
-                    </span>
-                  ) : null}
-                </div>
+              <div className="form-group contact-form-group">
+                <label htmlFor="phone" className="contact-form-label">
+                  Mobile Number <span aria-hidden="true">*</span>
+                </label>
+                <input
+                  ref={(el) => {
+                    fieldRefs.current.phone = el;
+                  }}
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  inputMode="numeric"
+                  placeholder="10-digit mobile number"
+                  autoComplete="tel"
+                  required
+                  value={values.phone}
+                  onChange={handleChange}
+                  onBlur={handleBlur}
+                  aria-invalid={errors.phone ? 'true' : 'false'}
+                  aria-describedby={errors.phone ? 'phone-error' : undefined}
+                  className={`contact-form-control${errors.phone ? ' error' : ''}`}
+                />
+                {errors.phone ? (
+                  <span id="phone-error" className="form-error contact-form-error">
+                    {errors.phone}
+                  </span>
+                ) : null}
               </div>
 
-              <div className="contact-form-row">
-                <div className="form-group contact-form-group">
-                  <label htmlFor="state" className="contact-form-label">
-                    State <span aria-hidden="true">*</span>
-                  </label>
-                  <select
-                    ref={(el) => {
-                      fieldRefs.current.state = el;
-                    }}
-                    id="state"
-                    name="state"
-                    autoComplete="address-level1"
-                    required
-                    value={values.state}
-                    onChange={handleSelectChange}
-                    onBlur={handleBlur}
-                    aria-invalid={errors.state ? 'true' : 'false'}
-                    aria-describedby={errors.state ? 'state-error' : undefined}
-                    className={`contact-form-control${errors.state ? ' error' : ''}`}
-                  >
-                    <option value="">Select State</option>
-                    {indianStates.map((st) => (
-                      <option key={st} value={st}>
-                        {st}
-                      </option>
-                    ))}
-                  </select>
-                  {errors.state ? (
-                    <span id="state-error" className="form-error contact-form-error">
-                      {errors.state}
-                    </span>
-                  ) : null}
-                </div>
-
-                <div className="form-group contact-form-group">
-                  <label htmlFor="city" className="contact-form-label">
-                    City <span aria-hidden="true">*</span>
-                  </label>
-                  <input
-                    ref={(el) => {
-                      fieldRefs.current.city = el;
-                    }}
-                    type="text"
-                    id="city"
-                    name="city"
-                    placeholder="Enter your city"
-                    autoComplete="address-level2"
-                    required
-                    value={values.city}
-                    onChange={handleChange}
-                    onBlur={handleBlur}
-                    aria-invalid={errors.city ? 'true' : 'false'}
-                    aria-describedby={errors.city ? 'city-error' : undefined}
-                    className={`contact-form-control${errors.city ? ' error' : ''}`}
-                  />
-                  {errors.city ? (
-                    <span id="city-error" className="form-error contact-form-error">
-                      {errors.city}
-                    </span>
-                  ) : null}
-                </div>
+              <div className="form-group contact-form-group">
+                <label htmlFor="course" className="contact-form-label">
+                  Course / Program <span aria-hidden="true">*</span>
+                </label>
+                <select
+                  ref={(el) => {
+                    fieldRefs.current.course = el;
+                  }}
+                  id="course"
+                  name="course"
+                  required
+                  value={values.course}
+                  onChange={handleChange}
+                  aria-invalid={errors.course ? 'true' : 'false'}
+                  className={`contact-form-control${errors.course ? ' error' : ''}`}
+                >
+                  {COURSE_OPTIONS.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
+                </select>
+                {errors.course ? (
+                  <span className="form-error contact-form-error">{errors.course}</span>
+                ) : null}
               </div>
 
               <div className="contact-submit-wrap">
-                <button
-                  type="submit"
-                  id="whatsappSubmit"
-                  className="btn btn-whatsapp contact-submit-btn"
-                >
-                  <AspireIcon name="message" size={18} /> Send on WhatsApp
+                <button type="submit" className="btn btn-primary contact-submit-btn">
+                  Submit Enquiry &rarr;
                 </button>
               </div>
 
@@ -405,11 +232,14 @@ export function ContactSection({
 
             <div className="contact-info-card">
               <div className="contact-office-icon" aria-hidden="true">
-                <AspireIcon name="phone" size={20} />
+                <AspireIcon name="pin" size={20} />
               </div>
               <div>
-                <h4 className="contact-info-title">Call Us</h4>
-                <p className="contact-info-text">+91 91150 30555</p>
+                <h4 className="contact-info-title">Lucknow Office</h4>
+                <p className="contact-info-text">
+                  2nd Floor, 203 A, Felix Sq Rd, Sushant Golf City, Muzaffar Nagar Ghusval,
+                  Lucknow, Uttar Pradesh 226030
+                </p>
               </div>
             </div>
 

@@ -12,7 +12,7 @@ const LAST_UPDATED = 'December 14, 2026';
 const policyQuickLinks = [
   { to: '/privacy-policy#info-collected', label: 'Information Collected' },
   { to: '/privacy-policy#how-we-use', label: 'How We Use Data' },
-  { to: '/privacy-policy#whatsapp-third-party', label: 'WhatsApp & Third Parties' },
+  { to: '/privacy-policy#external-services', label: 'Forms & Third Parties' },
   { to: '/privacy-policy#your-rights', label: 'Your Rights & Contact' },
 ];
 
@@ -44,7 +44,7 @@ const policySections = [
       'Contact Details: Full name, 10-digit mobile number, city, and home state.',
       'Academic & Exam Details: Program preference (MBBS or NEET PG), NEET UG score (0–720) or NEET PG score/rank.',
       'Counselling Preferences: Preferred annual/course budget bracket and target quota options (Merit, Deemed, Management, or NRI/Sponsored).',
-      'Direct Communications: Information you voluntarily share when calling +91 91150 30555, emailing info@aspireeducationsolution.in, or messaging our counselling desk on WhatsApp.',
+      'Direct Communications: Information you voluntarily share when emailing info@aspireeducationsolution.in or submitting our enquiry form.',
     ],
   },
   {
@@ -62,12 +62,12 @@ const policySections = [
     ],
   },
   {
-    id: 'whatsapp-third-party',
+    id: 'external-services',
     number: '04',
-    title: 'Enquiry Forms, WhatsApp & Third-Party Services',
+    title: 'Enquiry Forms & External Services',
     paragraphs: [
-      'When you submit the counselling form on any page or in our welcome enquiry dialog, the details you entered are formatted into a direct WhatsApp message to our official counselling number (+91 91150 30555) so you can review and send your enquiry directly.',
-      'Interactions with WhatsApp or external university portals are governed by their respective privacy policies.',
+      'When you submit the counselling form on any page or in our quick enquiry dialog, only the essential details you enter (name, mobile number, and course preference) are collected for counselling follow-up.',
+      'Interactions with external university or counselling portals are governed by their respective privacy policies.',
     ],
   },
   {
@@ -251,9 +251,6 @@ export function PrivacyPolicyPage() {
                       <div className="legal-contact-links">
                         <a href="mailto:info@aspireeducationsolution.in">
                           <span aria-hidden="true">&#9993;</span> info@aspireeducationsolution.in
-                        </a>
-                        <a href="tel:+919115030555">
-                          <span aria-hidden="true">&#128222;</span> +91 91150 30555
                         </a>
                         <Link to="/#contact-section">
                           <span aria-hidden="true">&#8594;</span> Open Counselling Form

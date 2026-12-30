@@ -34,17 +34,6 @@ export function QuickConnectFab() {
         <span className="quick-fab-label">Book Counselling</span>
       </button>
 
-      <a
-        href="https://wa.me/919115030555"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="quick-fab-circle quick-fab-wa"
-        aria-label="Chat with Aspire Education Solution on WhatsApp"
-        title="WhatsApp Us"
-      >
-        <AspireIcon name="message" size={19} />
-      </a>
-
       <button
         type="button"
         className={`quick-fab-circle quick-fab-top${showTop ? ' visible' : ''}`}

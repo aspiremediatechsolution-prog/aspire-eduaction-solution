@@ -9,7 +9,6 @@ export function CtaSection({
   secondaryLabel = 'Talk to an Advisor',
   secondaryIcon = 'message',
   contactPath = '/#contact-section',
-  showWhatsapp = true,
 }) {
   return (
     <section className="cta-section">
@@ -28,16 +27,6 @@ export function CtaSection({
               {secondaryIcon ? <AspireIcon name={secondaryIcon} size={17} /> : null}{' '}
               {secondaryLabel}
             </Link>
-            {showWhatsapp ? (
-              <a
-                href="https://wa.me/919115030555"
-                className="btn btn-whatsapp"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                WhatsApp Us
-              </a>
-            ) : null}
           </div>
         </div>
       </div>

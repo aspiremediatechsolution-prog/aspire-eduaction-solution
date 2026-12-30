@@ -94,7 +94,7 @@ const SCROLL_3D_BANDS = {
   privacy: [
     { emoji: '🛡️', label: 'Student Privacy', sub: 'Confidential enquiries' },
     { emoji: '📋', label: 'Clear Handling', sub: 'Transparent data policy' },
-    { emoji: '🩺', label: 'Trusted Desk', sub: 'Direct WhatsApp flow' },
+    { emoji: '🩺', label: 'Trusted Desk', sub: 'Simple enquiry flow' },
     { emoji: '🎓', label: 'Family First', sub: 'No third-party sales' },
   ],
 };
